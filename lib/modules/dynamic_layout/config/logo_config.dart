@@ -15,7 +15,7 @@ class LogoConfig {
   String? name;
   String? image;
   bool? showMenu;
-  bool showLogo = false;
+  bool showLogo = true;
   bool showSearch = false;
   bool showCart = false;
   bool showNotification = false;
@@ -57,6 +57,7 @@ class LogoConfig {
     layout = json['layout'];
     name = json['name'];
     image = json['image'];
+
     showMenu = json['showMenu'];
     showLogo = json['showLogo'] ?? false;
 

@@ -62,7 +62,7 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
     if (_categories.isEmpty) {
       return const SizedBox();
     }
-
+    print("cat: ${_categories[4].image}");
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
