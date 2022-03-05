@@ -1128,6 +1128,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Pénztárcán keresztül"),
         "video": MessageLookupByLibrary.simpleMessage("Videó"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("Vietnám"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "viewRecentTransactions": MessageLookupByLibrary.simpleMessage(
             "Tekintse meg a legutóbbi tranzakciókat"),
         "visible": MessageLookupByLibrary.simpleMessage("Látható"),

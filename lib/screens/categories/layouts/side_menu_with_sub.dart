@@ -58,11 +58,9 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
 
     var _categories = getListCategories();
     var _icons = getListIcons();
-
     if (_categories.isEmpty) {
       return const SizedBox();
     }
-    print("cat: ${_categories[4].image}");
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -83,12 +81,22 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
                     vertical: 12.0,
                   ),
                   decoration: BoxDecoration(
-                    color: selectedIndex == index
-                        ? theme.primaryColor.withOpacity(0.1)
-                        : Colors.transparent,
-                    borderRadius: const BorderRadius.only(
-                      topRight: Radius.circular(12),
-                      bottomRight: Radius.circular(12),
+                    color: Colors.transparent,
+                    border: Border(
+                      left: const BorderSide(
+                        color: Colors.black26,
+                        width: 0.5,
+                      ),
+                      right: BorderSide(
+                        color: selectedIndex == index
+                            ? Colors.black
+                            : Colors.black26,
+                        width: selectedIndex == index ? 3.0 : 0.5,
+                      ),
+                      bottom: const BorderSide(
+                        color: Colors.black26,
+                        width: 0.5,
+                      ),
                     ),
                   ),
                   child: Padding(
@@ -97,16 +105,10 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
                       left: 6,
                     ),
                     child: AnimatedDefaultTextStyle(
-                      style: selectedIndex == index
-                          ? TextStyle(
-                              fontSize: 11,
-                              color: theme.primaryColor,
-                              fontWeight: FontWeight.w600,
-                            )
-                          : TextStyle(
-                              fontSize: 11,
-                              color: theme.colorScheme.secondary,
-                            ),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: theme.colorScheme.secondary,
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       duration: const Duration(milliseconds: 200),
@@ -120,13 +122,17 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
         ),
         Expanded(
           flex: 7,
-          child: GridSubCategory(
-            getSubCategories(_categories[selectedIndex].id),
-            parentCategory: _categories[selectedIndex],
-            parentCategoryImage: kGridIconsCategories[
-                    int.tryParse(_categories[selectedIndex].id!) ?? -1] ??
-                _icons[_categories[selectedIndex].id!],
-            icons: _icons,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 8.0),
+            child: GridSubCategory(
+              getSubCategories(_categories[selectedIndex].id),
+              widget.categories,
+              parentCategory: _categories[selectedIndex],
+              parentCategoryImage: kGridIconsCategories[
+                      int.tryParse(_categories[selectedIndex].id!) ?? -1] ??
+                  _icons[_categories[selectedIndex].id!],
+              icons: _icons,
+            ),
           ),
         ),
       ],
@@ -136,13 +142,15 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
 
 class GridSubCategory extends StatefulWidget {
   final List<Category> categories;
+  final List<Category>? baseCategories;
   final Map<String, dynamic>? icons;
 
   final Category? parentCategory;
   final String? parentCategoryImage;
 
   const GridSubCategory(
-    this.categories, {
+    this.categories,
+    this.baseCategories, {
     this.icons,
     this.parentCategory,
     this.parentCategoryImage,
@@ -153,6 +161,10 @@ class GridSubCategory extends StatefulWidget {
 }
 
 class _StateGridSubCategory extends State<GridSubCategory> {
+  List<Category> getSubSubCategories(id) {
+    return widget.baseCategories!.where((o) => o.parent == id).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final categories = widget.categories;
@@ -169,53 +181,108 @@ class _StateGridSubCategory extends State<GridSubCategory> {
         return SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
+            child: Column(
               children: List<Widget>.generate(
                 categories.length,
                 (i) {
-                  final gridSize = (constraints.maxWidth - 16.0) /
-                          kAdvanceConfig['GridCount'] -
-                      8 * kAdvanceConfig['GridCount'];
-                  return GestureDetector(
-                    onTap: () => FluxNavigate.pushNamed(
-                      RouteList.backdrop,
-                      arguments: BackDropArguments(
-                        cateId: categories[i].id,
-                        cateName: categories[i].name,
-                      ),
-                    ),
-                    child: Container(
-                      width: gridSize,
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 8,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8.0),
-                        child: Column(
-                          children: <Widget>[
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(6),
-                              child: SizedBox(
-                                width: gridSize,
-                                height: gridSize,
-                                child:
-                                    FluxImage(imageUrl: categories[i].image!),
+                  var _subCategories = getSubSubCategories(categories[i].id);
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            categories[i].name!.toUpperCase(),
+                            style: Theme.of(context).textTheme.caption!.apply(
+                                  fontSizeFactor: 0.9,
+                                  fontWeightDelta: 10,
+                                ),
+                            textAlign: TextAlign.center,
+                          ),
+                          GestureDetector(
+                            onTap: () => FluxNavigate.pushNamed(
+                              RouteList.backdrop,
+                              arguments: BackDropArguments(
+                                cateId: categories[i].id,
+                                cateName: categories[i].name,
                               ),
                             ),
-                            const SizedBox(height: 8.0),
-                            Text(
-                              categories[i].name!.toUpperCase(),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .caption!
-                                  .apply(fontSizeFactor: 0.9),
-                              textAlign: TextAlign.center,
+                            child: Text(
+                              S.of(context).viewAll,
+                              style: TextStyle(
+                                fontSize: kIsWeb ? 18 : 14,
+                                fontWeight: FontWeight.w500,
+                                color: Theme.of(context).primaryColor,
+                              ),
                             ),
-                          ],
-                        ),
+                          )
+                        ],
                       ),
+                      children: [
+                        SizedBox(
+                          width: constraints.maxWidth - 16,
+                          child: Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              children: List<Widget>.generate(
+                                _subCategories.length,
+                                (i) {
+                                  final gridSize =
+                                      (constraints.maxWidth - 16.0) /
+                                              kAdvanceConfig['GridCount'] -
+                                          8 * kAdvanceConfig['GridCount'];
+                                  return GestureDetector(
+                                    onTap: () => FluxNavigate.pushNamed(
+                                      RouteList.backdrop,
+                                      arguments: BackDropArguments(
+                                        cateId: _subCategories[i].id,
+                                        cateName: _subCategories[i].name,
+                                      ),
+                                    ),
+                                    child: Container(
+                                      width: gridSize,
+                                      margin: const EdgeInsets.symmetric(
+                                        horizontal: 4,
+                                        vertical: 8,
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 8.0),
+                                        child: Column(
+                                          children: <Widget>[
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(6),
+                                              child: SizedBox(
+                                                width: gridSize,
+                                                height: gridSize,
+                                                child: FluxImage(
+                                                    imageUrl: _subCategories[i]
+                                                        .image!),
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8.0),
+                                            Text(
+                                              _subCategories[i]
+                                                  .name!
+                                                  .toUpperCase(),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .caption!
+                                                  .apply(fontSizeFactor: 0.9),
+                                              textAlign: TextAlign.center,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              )),
+                        ),
+                      ],
                     ),
                   );
                 },

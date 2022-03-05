@@ -1091,6 +1091,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("মানিব্যাগের মাধ্যমে"),
         "video": MessageLookupByLibrary.simpleMessage("ভিডিও"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("ভিয়েতনামী"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "viewRecentTransactions":
             MessageLookupByLibrary.simpleMessage("সাম্প্রতিক লেনদেন দেখুন"),
         "visible": MessageLookupByLibrary.simpleMessage("দৃশ্যমান"),

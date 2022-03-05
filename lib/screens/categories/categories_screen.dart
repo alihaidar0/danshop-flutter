@@ -103,7 +103,6 @@ class CategoriesScreenState extends State<CategoriesScreen>
             }
 
             var categories = value.categories;
-
             return SafeArea(
               bottom: false,
               child: [
@@ -116,6 +115,7 @@ class CategoriesScreenState extends State<CategoriesScreen>
                   ? Column(
                       children: <Widget>[
                         renderHeader(),
+                        const Divider(height: 1.0,),
                         Expanded(
                           child: renderCategories(
                               categories, appModel.categoryLayout),

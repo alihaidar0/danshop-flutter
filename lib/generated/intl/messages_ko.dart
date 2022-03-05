@@ -930,6 +930,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "viaWallet": MessageLookupByLibrary.simpleMessage("지갑을 통해"),
         "video": MessageLookupByLibrary.simpleMessage("비디오"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("베트남어"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "viewRecentTransactions":
             MessageLookupByLibrary.simpleMessage("최근 거래 보기"),
         "visible": MessageLookupByLibrary.simpleMessage("명백한"),

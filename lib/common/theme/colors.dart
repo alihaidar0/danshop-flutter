@@ -59,9 +59,11 @@ const ColorScheme kColorScheme = ColorScheme(
 
 /// basic colors
 const kTeal50 = Color(0xFFE0F2F1);
-const kTeal100 = Color(0xFF3FC1BE);
+// const kTeal100 = Color(0xFF3FC1BE);
+const kTeal100 = Color(0xFFC19408);
 
-const kTeal400 = Color(0xFF26A69A);
+// const kTeal400 = Color(0xFF26A69A);
+const kTeal400 = Color(0xFFC19408);
 const kGrey900 = Color(0xFF263238);
 const kGrey600 = Color(0xFF546E7A);
 const kGrey200 = Color(0xFFEEEEEE);
@@ -236,6 +238,7 @@ const kOrderStatusColor = {
 
 /// Color for Product Detail
 const kColorRatingStar = Color(0xfff39c12);
-const kColorInStock = Color(0xff1abc9c);
+// const kColorInStock = Color(0xff1abc9c);
+const kColorInStock = Color(0xFFC19408);
 const kColorOutOfStock = Color(0xFFe74c3c);
 const kColorBackOrder = Color(0xFFEAA601);

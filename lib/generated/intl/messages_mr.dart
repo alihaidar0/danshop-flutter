@@ -870,6 +870,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "verifySMSCode": MessageLookupByLibrary.simpleMessage("पडताळणी करा"),
         "video": MessageLookupByLibrary.simpleMessage("व्हिडिओ"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("व्हिएतनामी"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "visible": MessageLookupByLibrary.simpleMessage("दृश्यमान"),
         "visitStore": MessageLookupByLibrary.simpleMessage("स्टोअरला भेट द्या"),
         "waitForLoad": MessageLookupByLibrary.simpleMessage(

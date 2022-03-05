@@ -2,7 +2,7 @@ part of '../config.dart';
 
 class DefaultConfig {
   static String environment = '';
-  static String appName = 'Fluxstore';
+  static String appName = 'DAN Shop';
   static bool enableRemoteConfigFirebase = false;
   static bool enableCrashAnalytics = false;
   static String defaultLanguage = '';
@@ -28,9 +28,9 @@ class DefaultConfig {
   static Map oneSignalKey = {};
   static List onBoardingData = [
     {
-      'title': 'Welcome to FluxStore',
+      'title': 'Welcome to DAN Shop',
       'image': 'assets/images/fogg-delivery-1.png',
-      'desc': 'Fluxstore is on the way to serve you. '
+      'desc': 'DAN Shop is on the way to serve you. '
     },
     {
       'title': 'Connect Surrounding World',
@@ -198,9 +198,9 @@ class DefaultConfig {
   static Map subGeneralSetting = {};
   static Map splashScreen = {
     'enable': true,
-    'type': 'flare',
-    'image': 'assets/images/splashscreen.flr',
-    'animationName': 'fluxstore',
+    'type': 'static',
+    'image': 'assets/images/splashscreen.png',
+    'animationName': 'DAN Shop',
     'duration': 2000,
   };
   static Map colorOverrideConfig = {};

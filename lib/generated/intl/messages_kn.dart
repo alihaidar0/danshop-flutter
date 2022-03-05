@@ -926,6 +926,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ಎಸ್ಎಂಎಸ್ ಕೋಡನ್ನು ಪರಿಶೀಲಿಸಿ"),
         "video": MessageLookupByLibrary.simpleMessage("ವಿಡಿಯೋ"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("ವಿಯೆಟ್ ಹೆಸರುಗಳು"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "visible": MessageLookupByLibrary.simpleMessage("ಕಾಣುವ"),
         "visitStore":
             MessageLookupByLibrary.simpleMessage("ಅಂಗಡಿಗಳಿಗೆ ಭೇಟಿ ನೀಡಿ"),

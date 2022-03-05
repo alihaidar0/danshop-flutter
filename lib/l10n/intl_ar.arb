@@ -656,6 +656,7 @@
 	"transferFailed": "فشل النقل",
 	"transferSuccess": "نجاح النقل",
 	"viaWallet": "عبر المحفظة",
+	"viewAll": "مشاهدة الكل",
 	"viewRecentTransactions": "عرض المعاملات الأخيرة",
 	"warningCurrencyMessageForWallet": "العملة المحددة حاليًا غير متاحة لميزة المحفظة ، الرجاء تغييرها إلى {default_currency}",
 	"hasBeenDeleted": "قد تم حذف",

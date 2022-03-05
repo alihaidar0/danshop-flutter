@@ -1111,6 +1111,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "viaWallet": MessageLookupByLibrary.simpleMessage("Preko novčanika"),
         "video": MessageLookupByLibrary.simpleMessage("Видео"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("Вијетнамски"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "viewRecentTransactions": MessageLookupByLibrary.simpleMessage(
             "Pogledajte nedavne transakcije"),
         "visible": MessageLookupByLibrary.simpleMessage("Vidljivo"),

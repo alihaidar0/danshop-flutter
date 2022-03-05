@@ -7200,6 +7200,16 @@ class S {
     );
   }
 
+  /// `View all`
+  String get viewAll {
+    return Intl.message(
+      'View all',
+      name: 'viewAll',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Slovak`
   String get slovak {
     return Intl.message(

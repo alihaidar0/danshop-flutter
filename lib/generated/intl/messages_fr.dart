@@ -1150,6 +1150,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "viaWallet": MessageLookupByLibrary.simpleMessage("Par portefeuille"),
         "video": MessageLookupByLibrary.simpleMessage("Vidéo"),
         "vietnamese": MessageLookupByLibrary.simpleMessage("vietnamien"),
+        "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
         "viewRecentTransactions": MessageLookupByLibrary.simpleMessage(
             "Afficher les transactions récentes"),
         "visible": MessageLookupByLibrary.simpleMessage("Visible"),
