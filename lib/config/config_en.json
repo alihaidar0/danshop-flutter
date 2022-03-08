@@ -268,36 +268,12 @@
     {
       "key": "8itgdy28os",
       "layout": "dynamic",
-      "icon": "tags",
+      "icon": "assets/icons/tabs/icon-brand.png",
       "fontFamily": "CupertinoIcons",
       "label": null,
       "pos": 288,
       "configs": {
         "HorizonLayout": [
-          {
-            "isSafeArea": false,
-            "showSearch": true,
-            "usePrimaryColor": true,
-            "borderInput": true,
-            "title": "Search",
-            "alignment": "centerLeft",
-            "fontWeight": 0,
-            "radius": 9.0,
-            "fontSize": 18.0,
-            "textOpacity": 0.8,
-            "marginLeft": 20.0,
-            "marginRight": 20.0,
-            "marginBottom": 0.0,
-            "marginTop": 10.0,
-            "paddingLeft": 12.0,
-            "paddingRight": 15.0,
-            "paddingTop": 0.0,
-            "paddingBottom": 0.0,
-            "height": 45.0,
-            "rotate": [],
-            "layout": "header_search",
-            "pos": 97
-          },
           {
             "layout": "category",
             "type": "text",
@@ -387,44 +363,6 @@
             "indent": 20.0,
             "endIndent": 20.0,
             "pos": 255
-          },
-          {
-            "layout": "category",
-            "type": "icon",
-            "wrap": false,
-            "showShortDescription": true,
-            "size": 1.0,
-            "radius": 0.0,
-            "spacing": 12.0,
-            "items": [
-              {
-                "category": "11",
-                "image": null,
-                "colors": [
-                  "#333333"
-                ],
-                "originalColor": true,
-                "keepDefaultTitle": false,
-                "showDescription": false
-              }
-            ],
-            "line": false,
-            "marginLeft": 10.0,
-            "marginRight": 10.0,
-            "marginTop": 10.0,
-            "marginBottom": 10.0,
-            "pos": 298,
-            "paddingX": 0.0,
-            "paddingY": 0.0,
-            "marginX": 0.0,
-            "marginY": 0.0,
-            "hideTitle": false,
-            "noBackground": false,
-            "imageBorderWidth": null,
-            "imageBorderColor": null,
-            "imageBorderStyle": "solid",
-            "imageSpacing": 0.0,
-            "labelFontSize": 14.0
           }
         ]
       }

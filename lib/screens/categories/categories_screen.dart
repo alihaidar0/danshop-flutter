@@ -115,7 +115,9 @@ class CategoriesScreenState extends State<CategoriesScreen>
                   ? Column(
                       children: <Widget>[
                         renderHeader(),
-                        const Divider(height: 1.0,),
+                        const Divider(
+                          height: 1.0,
+                        ),
                         Expanded(
                           child: renderCategories(
                               categories, appModel.categoryLayout),

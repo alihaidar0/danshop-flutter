@@ -1946,7 +1946,7 @@ class WooCommerceService extends BaseServices {
   }
 
   @override
-  Future<List<Brand>?> getBrands({int page = 1, int perPage = 10}) async {
+  Future<List<Brand>?> getBrands({int page = 1, int perPage = 100}) async {
     try {
       var endpoint = 'products/brands?per_page=$perPage&page=$page';
       var response = await wcApi.getAsync(endpoint);

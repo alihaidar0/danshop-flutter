@@ -215,7 +215,8 @@ class DynamicLayout extends StatelessWidget {
         );
 
       case 'brand':
-        return BrandLayout(
+        return
+          BrandLayout(
           config: BrandConfig.fromJson(config),
         );
 

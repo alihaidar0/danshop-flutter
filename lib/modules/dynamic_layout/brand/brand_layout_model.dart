@@ -6,7 +6,9 @@ import '../../../services/index.dart';
 
 
 class BrandLayoutModel extends ChangeNotifier {
+
   final _services = Services();
+
   final List<Brand> _brands = [];
   List<Brand> get brands => _brands;
   FSLoadState _state = FSLoadState.loaded;

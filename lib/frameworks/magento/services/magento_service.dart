@@ -5,6 +5,7 @@ import 'package:quiver/strings.dart';
 
 import '../../../common/config.dart';
 import '../../../common/constants.dart';
+import '../../../models/entities/brands.dart';
 import '../../../models/index.dart'
     show
         CartModel,
@@ -45,6 +46,9 @@ class MagentoService extends BaseServices {
         item['custom_attributes'], 'special_to_date');
     var onSale = false;
     var price = item['price'];
+    print("######### price #########");
+    print("${price}");
+    print("##################");
     var salePrice = MagentoHelper.getCustomAttribute(
         item['custom_attributes'], 'special_price');
     if (dateSaleFrom != null || dateSaleTo != null) {
@@ -243,6 +247,26 @@ class MagentoService extends BaseServices {
   }
 
   @override
+  Future<List<Brands>?> getAllBrands({int page = 1, int perPage = 100}) async {
+    try {
+      var response = await httpGet(
+          // MagentoHelper.buildUrl(domain, 'shopByBrandBrand/search&searchCriteria[pageSize]=$apiPageSize')!,
+          'https://weserve-me.com/rest/all/V1/shopByBrandBrand/search?searchCriteria%5BpageSize%5D=100'.toUri()!,
+          headers: {'Authorization': 'Bearer ' + accessToken});
+      var list = <Brands>[];
+      if (response.statusCode == 200) {
+        for (var item in convert.jsonDecode(response.body)['items']) {
+          var brand = Brands.fromJson(item);
+          list.add(brand);
+        }
+      }
+      return list;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
   Future<List<Product>> getProducts({userId}) async {
     try {
       var response = await httpGet(
@@ -254,6 +278,32 @@ class MagentoService extends BaseServices {
         for (var item in convert.jsonDecode(response.body)['items']) {
           var product = parseProductFromJson(item);
           list.add(product);
+        }
+      }
+      return list;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<Product>> fetchProductsByBrand(
+      {dynamic page, String? lang, String? brandId}) async {
+    try {
+      var response = await httpGet(
+        'https://weserve-me.com/rest/all/V1/shopByBrandBrand/products/$brandId'.toUri()!,
+          headers: {'Authorization': 'Bearer ' + accessToken});
+      var list = <Product>[];
+      if (response.statusCode == 200) {
+        for (var item in convert.jsonDecode(response.body)) {
+          print("######### item #########");
+          print("${item['name']}");
+          print("##################");
+          var product = parseProductFromJson(item);
+          print("######### product #########");
+          // print("${product.name}");
+          print("##################");
+          // list.add(product);
         }
       }
       return list;

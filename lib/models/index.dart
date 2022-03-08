@@ -5,6 +5,7 @@ export 'blog_model.dart';
 export 'blog_wish_list_model.dart';
 export 'brand_model.dart';
 export 'brand_model.dart';
+export 'brands_model.dart';
 export 'cart/cart_model.dart';
 export 'cart/checkout_shopify.dart';
 export 'category_model.dart';

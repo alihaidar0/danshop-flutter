@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:http_auth/http_auth.dart';
 
+import '../../models/entities/brands.dart';
 import '../common/config.dart';
 import '../common/constants.dart';
 import '../models/comment.dart';
@@ -333,8 +334,11 @@ abstract class BaseServices {
 
   Future<Blog?> getBlogByPermalink(String blogPermaLink) async {}
 
-  Future<List<Brand>?> getBrands({int page = 1, int perPage = 10}) async =>
-      null;
+  Future<List<Brand>?> getBrands({int page = 1, int perPage = 100}) async =>
+      const <Brand>[];
+
+  Future<List<Brands>?> getAllBrands({int page = 1, int perPage = 100}) async =>
+      const <Brands>[];
 
   Future<List<Product>?> fetchProductsByBrand(
           {dynamic page, String? lang, String? brandId}) async =>

@@ -49,6 +49,7 @@ class AppState extends State<App>
   final _filterModel = FilterAttributeModel();
   final _filterTagModel = FilterTagModel();
   final _categoryModel = CategoryModel();
+  final _brandsModel = BrandsModel();
   final _tagModel = TagModel();
   final _taxModel = TaxModel();
   final _pointModel = PointModel();
@@ -275,6 +276,7 @@ class AppState extends State<App>
                     value: _filterTagModel),
                 ChangeNotifierProvider<CategoryModel>.value(
                     value: _categoryModel),
+                ChangeNotifierProvider<BrandsModel>.value(value: _brandsModel),
                 ChangeNotifierProvider(create: (_) => _tagModel),
                 ChangeNotifierProvider(
                     create: (_) => cartModel.model, lazy: true),
