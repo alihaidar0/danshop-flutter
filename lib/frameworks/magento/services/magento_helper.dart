@@ -22,6 +22,21 @@ class MagentoHelper {
     return '$domain/pub/media/catalog/product/$imageName';
   }
 
+  static String getProductImageUrlUpdateByName(domain, imageName) {
+    return '$domain/media/catalog/product/$imageName';
+  }
+
+  static String getProductImageUrlUpdate(domain, item, [attribute = 'thumbnail']) {
+    final imageName = item['$attribute'];
+    if (imageName != null) {
+      return imageName.contains('http')
+          ? imageName
+          : getProductImageUrlUpdateByName(domain, imageName);
+    } else {
+      return '';
+    }
+  }
+
   static String getProductImageUrl(domain, item, [attribute = 'thumbnail']) {
     final imageName = getCustomAttribute(item['custom_attributes'], attribute);
     if (imageName != null) {

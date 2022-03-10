@@ -627,6 +627,23 @@ class Product {
     }
   }
 
+  Product.updateFromMagentoJson(Map<String, dynamic> parsedJson) {
+    try {
+      id = "${parsedJson["entity_id"]}";
+      sku = parsedJson['sku'];
+      name = parsedJson['name'];
+      permalink = parsedJson['permalink'];
+      inStock = parsedJson['status'] == '1';
+      averageRating = 0.0;
+      ratingCount = 0;
+      categoryId = "${parsedJson["category_id"]}";
+      attributes = [];
+    } catch (e) {
+      debugPrintStack();
+      printLog(e.toString());
+    }
+  }
+
   Product.fromShopify(Map<String, dynamic> json) {
     try {
       var priceV2 = json['variants']['edges'][0]['node']['priceV2'];

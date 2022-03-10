@@ -46,9 +46,6 @@ class MagentoService extends BaseServices {
         item['custom_attributes'], 'special_to_date');
     var onSale = false;
     var price = item['price'];
-    print("######### price #########");
-    print("${price}");
-    print("##################");
     var salePrice = MagentoHelper.getCustomAttribute(
         item['custom_attributes'], 'special_price');
     if (dateSaleFrom != null || dateSaleTo != null) {
@@ -117,6 +114,110 @@ class MagentoService extends BaseServices {
         }
       }
     }
+    product.categoryId = categoryIds!.isNotEmpty ? '${categoryIds[0]}' : '0';
+    product.permalink = '';
+
+    var attrs = <ProductAttribute>[];
+    final options = item['extension_attributes'] != null &&
+            item['extension_attributes']['configurable_product_options'] != null
+        ? item['extension_attributes']['configurable_product_options']
+        : [];
+
+    List? attrsList = kAdvanceConfig['EnableAttributesConfigurableProduct'];
+    List? attrsLabelList =
+        kAdvanceConfig['EnableAttributesLabelConfigurableProduct'];
+    for (var i = 0; i < options.length; i++) {
+      final option = options[i];
+
+      for (var j = 0; j < attrsList!.length; j++) {
+        final item = attrsList[j];
+        final itemLabel = attrsLabelList![j];
+        if (option['label'].toLowerCase() ==
+            itemLabel.toString().toLowerCase()) {
+          List? values = option['values'];
+          var optionAttr = [];
+          if (attributes?[item] != null) {
+            for (var f in attributes![item]!.options!) {
+              final value = values!.firstWhere(
+                  (o) => o['value_index'].toString() == f['value'],
+                  orElse: () => null);
+              if (value != null) {
+                optionAttr.add(f);
+              }
+            }
+            attrs.add(ProductAttribute.fromMagentoJson({
+              'attribute_id': attributes![item]!.id,
+              'attribute_code': attributes![item]!.name,
+              'options': optionAttr
+            }));
+          }
+        }
+      }
+    }
+
+    product.attributes = attrs;
+    product.type = item['type_id'];
+    return product;
+  }
+
+  Product updateParseProductFromJson(item) {
+    final dateSaleFrom = item['special_from_date'];
+    final dateSaleTo = item['special_to_date'];
+    var onSale = false;
+    var price = item['price'];
+    var salePrice = item['special_price'];
+    if (dateSaleFrom != null || dateSaleTo != null) {
+      final now = DateTime.now();
+      if (dateSaleFrom != null && dateSaleTo != null) {
+        onSale = now.isAfter(DateTime.parse(dateSaleFrom)) &&
+            now.isBefore(DateTime.parse(dateSaleTo));
+      }
+      if (dateSaleFrom != null && dateSaleTo == null) {
+        onSale = now.isAfter(DateTime.parse(dateSaleFrom));
+      }
+      if (dateSaleFrom == null && dateSaleTo != null) {
+        onSale = now.isBefore(DateTime.parse(dateSaleTo));
+      }
+      if (onSale && salePrice != null) {
+        price = salePrice;
+      }
+    } else if (salePrice != null &&
+        dateSaleFrom == null &&
+        dateSaleTo == null) {
+      onSale = double.parse("${item["price"]}") > double.parse(salePrice);
+      price = salePrice;
+    }
+
+    var images = [MagentoHelper.getProductImageUrlUpdate(domain, item, 'thumbnail')];
+
+    var product = Product.updateFromMagentoJson(item);
+    final description = item['description'];
+    product.description = description ?? item['short_description'];
+    if (item['type_id'] == 'configurable') {
+      if (product.price == null) {
+        product.price = item['minimal_price'];
+      } else {
+        product.price = '$price';
+      }
+      product.regularPrice = product.price;
+      product.salePrice = product.price;
+      product.onSale = false;
+    } else {
+      product.price = '$price';
+      product.regularPrice = "${item["price"]}";
+      product.salePrice = onSale ? salePrice : product.price;
+      product.onSale = onSale;
+    }
+
+    product.images = images;
+    product.imageFeature = images[0];
+
+    List<dynamic>? categoryIds;
+    if (item['category_ids'] != null &&
+        item['category_ids'].length > 0) {
+      categoryIds = item['category_ids'];
+    }
+
     product.categoryId = categoryIds!.isNotEmpty ? '${categoryIds[0]}' : '0';
     product.permalink = '';
 
@@ -250,7 +351,6 @@ class MagentoService extends BaseServices {
   Future<List<Brands>?> getAllBrands({int page = 1, int perPage = 100}) async {
     try {
       var response = await httpGet(
-          // MagentoHelper.buildUrl(domain, 'shopByBrandBrand/search&searchCriteria[pageSize]=$apiPageSize')!,
           'https://weserve-me.com/rest/all/V1/shopByBrandBrand/search?searchCriteria%5BpageSize%5D=100'.toUri()!,
           headers: {'Authorization': 'Bearer ' + accessToken});
       var list = <Brands>[];
@@ -291,19 +391,13 @@ class MagentoService extends BaseServices {
       {dynamic page, String? lang, String? brandId}) async {
     try {
       var response = await httpGet(
-        'https://weserve-me.com/rest/all/V1/shopByBrandBrand/products/$brandId'.toUri()!,
+        'https://weserve-me.com/rest/all/V1/shopByBrandBrand/products/$brandId?storeId=0&searchCriteria%5BpageSize%5D=100'.toUri()!,
           headers: {'Authorization': 'Bearer ' + accessToken});
       var list = <Product>[];
       if (response.statusCode == 200) {
         for (var item in convert.jsonDecode(response.body)) {
-          print("######### item #########");
-          print("${item['name']}");
-          print("##################");
-          var product = parseProductFromJson(item);
-          print("######### product #########");
-          // print("${product.name}");
-          print("##################");
-          // list.add(product);
+          var product = updateParseProductFromJson(item);
+          list.add(product);
         }
       }
       return list;
