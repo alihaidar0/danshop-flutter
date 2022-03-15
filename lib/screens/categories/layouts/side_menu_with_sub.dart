@@ -39,7 +39,7 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
   List<Category> getListCategories() {
     var categories = <Category>[];
     for (var cat in widget.categories!) {
-      if (cat.parent == '0') {
+      if (cat.parent == '1') {
         categories.add(cat);
       }
     }

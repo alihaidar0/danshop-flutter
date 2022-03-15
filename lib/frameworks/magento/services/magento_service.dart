@@ -312,14 +312,14 @@ class MagentoService extends BaseServices {
   Future<List<Category>> getCategories({lang}) async {
     try {
       var response = await httpGet(
-          MagentoHelper.buildUrl(domain, 'mstore/categories', lang)!,
+          MagentoHelper.buildUrl(domain, 'mstore/categories?rootCategoryId=1&depth=20', lang)!,
           headers: {'Authorization': 'Bearer ' + accessToken});
       var list = <Category>[];
       if (response.statusCode == 200) {
         for (var item in convert.jsonDecode(response.body)['children_data']) {
           if (item['is_active'] == true) {
             var category = Category.fromMagentoJson(item);
-            category.parent = '0';
+            category.parent = '1';
             if (item['image'] != null) {
               category.image = item['image'].toString().contains('media/')
                   ? "$domain/${item["image"]}"
