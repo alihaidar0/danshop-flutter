@@ -312,7 +312,7 @@ class MagentoService extends BaseServices {
   Future<List<Category>> getCategories({lang}) async {
     try {
       var response = await httpGet(
-          MagentoHelper.buildUrl(domain, 'mstore/categories?rootCategoryId=1&depth=20', lang)!,
+          MagentoHelper.buildUrl(domain, 'mstore/categories', lang)!,
           headers: {'Authorization': 'Bearer ' + accessToken});
       var list = <Category>[];
       if (response.statusCode == 200) {
