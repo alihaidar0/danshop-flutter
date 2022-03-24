@@ -188,7 +188,9 @@ class MagentoService extends BaseServices {
       price = salePrice;
     }
 
-    var images = [MagentoHelper.getProductImageUrlUpdate(domain, item, 'thumbnail')];
+    var images = [
+      MagentoHelper.getProductImageUrlUpdate(domain, item, 'thumbnail')
+    ];
 
     var product = Product.updateFromMagentoJson(item);
     final description = item['description'];
@@ -213,8 +215,7 @@ class MagentoService extends BaseServices {
     product.imageFeature = images[0];
 
     List<dynamic>? categoryIds;
-    if (item['category_ids'] != null &&
-        item['category_ids'].length > 0) {
+    if (item['category_ids'] != null && item['category_ids'].length > 0) {
       categoryIds = item['category_ids'];
     }
 
@@ -351,7 +352,8 @@ class MagentoService extends BaseServices {
   Future<List<Brands>?> getAllBrands({int page = 1, int perPage = 100}) async {
     try {
       var response = await httpGet(
-          'https://weserve-me.com/rest/all/V1/shopByBrandBrand/search?searchCriteria%5BpageSize%5D=100'.toUri()!,
+          'https://weserve-me.com/rest/all/V1/shopByBrandBrand/search?searchCriteria%5BpageSize%5D=100'
+              .toUri()!,
           headers: {'Authorization': 'Bearer ' + accessToken});
       var list = <Brands>[];
       if (response.statusCode == 200) {
@@ -391,7 +393,8 @@ class MagentoService extends BaseServices {
       {dynamic page, String? lang, String? brandId}) async {
     try {
       var response = await httpGet(
-        'https://weserve-me.com/rest/all/V1/shopByBrandBrand/products/$brandId?storeId=0&searchCriteria%5BpageSize%5D=100'.toUri()!,
+          'https://weserve-me.com/rest/all/V1/shopByBrandBrand/products/$brandId?storeId=0&searchCriteria%5BpageSize%5D=100'
+              .toUri()!,
           headers: {'Authorization': 'Bearer ' + accessToken});
       var list = <Product>[];
       if (response.statusCode == 200) {
@@ -559,6 +562,63 @@ class MagentoService extends BaseServices {
             ? MagentoHelper.getErrorMessage(body)
             : 'Can not get token');
       }
+    } catch (err) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<bool> loginOTP({String? phoneNumber}) async {
+    try {
+      var response = await httpPost(
+        'https://weserve-me.com/rest/all/V1/mobilelogin/loginotp'.toUri()!,
+        body:
+            convert.jsonEncode({'mobileNumber': phoneNumber, 'websiteId': '1'}),
+        headers: {'content-type': 'application/json'},
+      );
+      if (response.statusCode == 200) {
+        bool status = convert.jsonDecode(response.body)[0]['status'];
+        return status;
+      } else {
+        return false;
+      }
+    } catch (err) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> loginOtpVerify({String? phoneNumber, String? otp}) async {
+    try {
+      var response = await httpPost(
+        'https://weserve-me.com/rest/all/V1/mobilelogin/loginotpverify'
+            .toUri()!,
+        body: convert.jsonEncode(
+            {'mobileNumber': phoneNumber, 'otp': otp, 'websiteId': '1'}),
+        headers: {'content-type': 'application/json'},
+      );
+      if (response.statusCode == 200) {
+        bool status = convert.jsonDecode(response.body)[0]['status'];
+        if (status) {
+          return convert.jsonDecode(response.body)[0]['token'];
+        } else {
+          return 'false';
+        }
+      } else {
+        return 'false';
+      }
+    } catch (err) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<User> loginOTPSMS({String? token}) async {
+    try {
+      var user = await getUserInfo(token);
+      user.isSocial = true;
+      return user;
+
     } catch (err) {
       rethrow;
     }

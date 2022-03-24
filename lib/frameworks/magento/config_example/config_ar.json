@@ -124,7 +124,7 @@
     ],
     "Setting": {
         "MainColor": "#3FC1BE",
-        "FontFamily": "Raleway",
+        "FontFamily": "Cairo",
         "ProductListLayout": "list",
         "StickyHeader": false
     },

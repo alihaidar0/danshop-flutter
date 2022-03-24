@@ -175,7 +175,7 @@
     "ProductListLayout": "list",
     "StickyHeader": true,
     "ProductDetail": "simpleType",
-    "FontFamily": "Raleway",
+    "FontFamily": "Cairo",
     "TabBarConfig": {
       "isSafeArea": true,
       "color": "",

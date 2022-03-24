@@ -137,8 +137,6 @@ class _VerifyCodeState extends State<VerifyCode>
   }
 
   void _failMessage(message, context) {
-    /// Showing Error messageSnackBarDemo
-    /// Ability so close message
     var _message = message;
     if (kReleaseMode) {
       _message = S.of(context).UserNameInCorrect;
@@ -154,23 +152,43 @@ class _VerifyCodeState extends State<VerifyCode>
         },
       ),
     );
-    // ignore: deprecated_member_use
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
   void _loginSMS(smsCode, context) async {
     await _playAnimation();
     try {
-      final credential = Services().firebase.getFirebaseCredential(
-            verificationId: widget.verId!,
-            smsCode: smsCode,
-          );
-
-      await _signInWithCredential(credential);
+      final _service = Services();
+      await _service.api
+          .loginOtpVerify(
+              phoneNumber: widget.phoneNumber?.replaceAll('+', ''),
+              otp: smsCode)!
+          .then((value) async {
+        await _stopAnimation();
+        if (value == 'false') {
+          _failMessage(S.of(context).invalidSMSCode, context);
+        } else {
+          await _signIn(value);
+        }
+      });
     } catch (e) {
       await _stopAnimation();
-      _failMessage(e.toString(), context);
+      _failMessage(S.of(context).invalidSMSCode, context);
     }
+  }
+
+  Future<void> _signIn(token) async {
+      await Provider.of<UserModel>(context, listen: false).loginSMS(
+        token: token,
+        success: (user) {
+          _stopAnimation();
+          _welcomeMessage(user, context);
+        },
+        fail: (message) {
+          _stopAnimation();
+          _failMessage(message, context);
+        },
+      );
   }
 
   @override
@@ -242,7 +260,6 @@ class _VerifyCodeState extends State<VerifyCode>
                 textAlign: TextAlign.center,
               ),
             ),
-            const SizedBox(height: 20),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 30.0),
               child: Directionality(
@@ -254,11 +271,12 @@ class _VerifyCodeState extends State<VerifyCode>
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.underline,
                     borderWidth: 2,
+                    fieldHeight: 70,
                     activeFillColor: Theme.of(context).backgroundColor,
                     disabledColor: Theme.of(context).disabledColor,
                   ),
-                  length: 6,
-                  cursorHeight: 30,
+                  length: 4,
+                  cursorHeight: 40,
                   autoFocus: true,
                   obscuringCharacter: '*',
                   textStyle:
@@ -271,7 +289,7 @@ class _VerifyCodeState extends State<VerifyCode>
                   autoDisposeControllers: false,
                   animationDuration: const Duration(milliseconds: 300),
                   onChanged: (value) {
-                    if (value.length == 6) _loginSMS(value, context);
+                    if (value.length == 4) _loginSMS(value, context);
                   },
                 ),
               ),
@@ -285,22 +303,6 @@ class _VerifyCodeState extends State<VerifyCode>
               ),
             ),
             const SizedBox(height: 20),
-            RichText(
-              textAlign: TextAlign.center,
-              text: TextSpan(
-                  text: S.of(context).didntReceiveCode,
-                  style: const TextStyle(fontSize: 15),
-                  children: [
-                    TextSpan(
-                        text: S.of(context).resend,
-                        recognizer: onTapRecognizer,
-                        style: TextStyle(
-                          color: Theme.of(context).primaryColor,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ))
-                  ]),
-            ),
             const SizedBox(height: 14),
             Container(
               margin: const EdgeInsets.symmetric(
@@ -322,27 +324,5 @@ class _VerifyCodeState extends State<VerifyCode>
         ),
       ),
     );
-  }
-
-  Future<void> _signInWithCredential(credential) async {
-    final user = await Services()
-        .firebase
-        .loginFirebaseCredential(credential: credential);
-    if (user != null) {
-      await Provider.of<UserModel>(context, listen: false).loginFirebaseSMS(
-        phoneNumber: user.phoneNumber!.replaceAll('+', ''),
-        success: (user) {
-          _stopAnimation();
-          _welcomeMessage(user, context);
-        },
-        fail: (message) {
-          _stopAnimation();
-          _failMessage(message, context);
-        },
-      );
-    } else {
-      await _stopAnimation();
-      _failMessage(S.of(context).invalidSMSCode, context);
-    }
   }
 }

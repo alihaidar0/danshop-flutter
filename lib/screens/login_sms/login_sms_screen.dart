@@ -31,12 +31,9 @@ class _LoginSMSState extends State<LoginSMSScreen>
   String? _phone;
   bool isLoading = false;
 
-  late final _verifySuccessStream;
-
   @override
   void initState() {
     super.initState();
-    _verifySuccessStream = Services().firebase.getFirebaseStream();
 
     _loginButtonController = AnimationController(
       duration: const Duration(milliseconds: 3000),
@@ -101,25 +98,6 @@ class _LoginSMSState extends State<LoginSMSScreen>
     }
   }
 
-  void _failMessage(message, context) {
-    /// Showing Error messageSnackBarDemo
-    /// Ability so close message
-    final snackBar = SnackBar(
-      content: Text('⚠️: $message'),
-      duration: const Duration(seconds: 30),
-      action: SnackBarAction(
-        label: S.of(context).close,
-        onPressed: () {
-          // Some code to undo the change.
-        },
-      ),
-    );
-
-    ScaffoldMessenger.of(context)
-      ..removeCurrentSnackBar()
-      ..showSnackBar(snackBar);
-  }
-
   void onPhoneNumberChange(
     String? number,
     String internationalizedPhoneNumber,
@@ -137,39 +115,25 @@ class _LoginSMSState extends State<LoginSMSScreen>
       Tools.showSnackBar(Scaffold.of(context), S.of(context).pleaseInput);
     } else {
       await _playAnimation();
-
-      Future autoRetrieve(String verId) {
-        return _stopAnimation();
-      }
-
-      Future smsCodeSent(String verId, [int? forceCodeResend]) {
+      final _service = Services();
+      await _service.api.loginOTP(phoneNumber: phoneNumber?.replaceAll('+', ''))!.then((value) {
         _stopAnimation();
-        return Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => VerifyCode(
-              verId: verId,
-              phoneNumber: phoneNumber,
-              verifySuccessStream: _verifySuccessStream.stream,
-            ),
-          ),
-        );
-      }
-
-      final verifiedSuccess = _verifySuccessStream.add;
-
-      void verifyFailed(exception) {
-        _stopAnimation();
-        _failMessage(exception.message, context);
-      }
-
-      Services().firebase.verifyPhoneNumber(
-            phoneNumber: phoneNumber!,
-            codeAutoRetrievalTimeout: autoRetrieve,
-            codeSent: smsCodeSent,
-            verificationCompleted: verifiedSuccess,
-            verificationFailed: verifyFailed,
-          );
+        if(value){
+          Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => VerifyCode(
+                    // verId: verId,
+                    phoneNumber: phoneNumber,
+                    // verifySuccessStream: _verifySuccessStream.stream,
+                  ),
+                ),
+              );
+        }
+        else{
+          Tools.showSnackBar(Scaffold.of(context), S.of(context).invalidPhoneNumber);
+        }
+      });
     }
   }
 

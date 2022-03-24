@@ -97,7 +97,7 @@
     "StickyHeader": false,
     "ProductDetail": "simpleType",
     "TabBarConfig": null,
-    "FontHeader": "ABeeZee",
+    "FontHeader": "Cairo",
     "ProductListLayout": "list",
     "MainColor": "#3FC1BE",
     "ShowChat": true

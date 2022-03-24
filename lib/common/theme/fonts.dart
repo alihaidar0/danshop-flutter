@@ -6,8 +6,9 @@ import 'colors.dart';
 TextTheme buildTextTheme(
   TextTheme base,
   String? language, [
-  String fontFamily = 'Roboto',
-  String fontHeader = 'Raleway',
+  // String fontFamily = 'Roboto',
+  String fontFamily = 'Cairo',
+  String fontHeader = 'Cairo',
 ]) {
   return base
       .copyWith(

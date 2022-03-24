@@ -61,6 +61,12 @@ abstract class BaseServices {
 
   Future<User>? loginSMS({String? token}) => null;
 
+  Future<bool>? loginOTP({String? phoneNumber}) => null;
+
+  Future<String>? loginOtpVerify({String? phoneNumber, String? otp}) => null;
+
+  Future<User>? loginOTPSMS({String? token}) => null;
+
   Future<bool> isUserExisted({String? phone, String? username}) async => true;
 
   Future<User?>? loginApple({String? token}) => null;

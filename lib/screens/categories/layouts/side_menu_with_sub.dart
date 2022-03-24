@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../common/config.dart';
 import '../../../common/constants.dart';
 import '../../../generated/l10n.dart';
+import '../../../models/app_model.dart';
 import '../../../models/entities/index.dart';
 import '../../../routes/flux_navigate.dart';
 import '../../../widgets/common/flux_image.dart';
@@ -49,6 +51,7 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = Provider.of<AppModel>(context, listen: false).langCode;
 
     if (widget.categories == null) {
       return Container(
@@ -83,15 +86,17 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
                   decoration: BoxDecoration(
                     color: Colors.transparent,
                     border: Border(
-                      left: const BorderSide(
-                        color: Colors.black26,
-                        width: 0.5,
-                      ),
-                      right: BorderSide(
-                        color: selectedIndex == index
+                      left: BorderSide(
+                        color: lang == 'ar' && selectedIndex == index
                             ? Colors.black
                             : Colors.black26,
-                        width: selectedIndex == index ? 3.0 : 0.5,
+                        width: lang == 'ar' && selectedIndex == index ? 3.0 : 0.5,
+                      ),
+                      right: BorderSide(
+                        color: lang != 'ar' && selectedIndex == index
+                            ? Colors.black
+                            : Colors.black26,
+                        width: lang != 'ar' && selectedIndex == index ? 3.0 : 0.5,
                       ),
                       bottom: const BorderSide(
                         color: Colors.black26,

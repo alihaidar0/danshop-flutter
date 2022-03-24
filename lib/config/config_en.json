@@ -184,7 +184,7 @@
     "MainColor": "#C19408",
     "ProductListLayout": "list",
     "StickyHeader": false,
-    "FontHeader": "Raleway",
+    "FontHeader": "Cairo",
     "ShowChat": true,
     "FontFamily": "Roboto",
     "TabBarConfig": {

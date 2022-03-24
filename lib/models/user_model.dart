@@ -97,6 +97,23 @@ class UserModel with ChangeNotifier {
     }
   }
 
+  /// Login by sms
+  Future<void> loginSMS(
+      {String? token,
+        required Function success,
+        Function? fail,
+        context}) async {
+    try {
+      user = await _service.api.loginOTPSMS(token: token);
+      await saveUser(user);
+      success(user);
+
+      notifyListeners();
+    } catch (err) {
+      fail!(S.of(context).loginErrorServiceProvider(err.toString()));
+    }
+  }
+
   /// Login by Facebook
   Future<void> loginFB({Function? success, Function? fail, context}) async {
     try {

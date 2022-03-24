@@ -5,7 +5,7 @@ class DefaultConfig {
   static String appName = 'DAN Shop';
   static bool enableRemoteConfigFirebase = false;
   static bool enableCrashAnalytics = false;
-  static String defaultLanguage = '';
+  static String defaultLanguage = 'ar';
   static String baseUrl = '';
   static Map serverConfig = {};
   static String appConfig = '';

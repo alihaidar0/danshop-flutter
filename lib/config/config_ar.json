@@ -4,48 +4,78 @@
       "layout": "logo",
       "showMenu": true,
       "showSearch": true,
-      "showLogo": true
+      "showLogo": true,
+      "showCart": false,
+      "showNotification": false,
+      "menuIcon": {
+        "name": "blur_on",
+        "fontFamily": "MaterialIcons"
+      },
+      "image": "https://danshop.sa/images/thumbs/0006865_logo3.png"
     },
     {
-      "layout": "category",
-      "type": "icon",
-      "wrap": false,
-      "size": 1.0,
-      "radius": 50.0,
       "items": [
         {
+          "image": "https://trello-attachments.s3.amazonaws.com/5f8fe6093cd3ef24d9ede5f5/1185x561/e13d41fd04e4da0833097ab4e893c8c5/Mobile_Template_1b.png",
+          "category": 29,
+          "padding": 15
+        },
+        {
+          "image": "https://user-images.githubusercontent.com/1459805/59846818-12672e80-938b-11e9-8184-5f7bfe66f1a2.png",
+          "padding": 15,
+          "category": 28
+        },
+        {
+          "product": 30,
+          "image": "https://user-images.githubusercontent.com/1459805/60091808-a19b8a00-976f-11e9-9cc7-576ca05c2442.png",
+          "padding": 15
+        }
+      ],
+      "isSlider": true,
+      "showBackGround": true,
+      "layout": "bannerImage",
+      "design": "default",
+      "autoPlay": false,
+      "showNumber": false,
+      "radius": 2
+    },
+    {
+      "radius": 50,
+      "type": "icon",
+      "items": [
+        {
+          "originalColor": false,
           "category": 18,
           "image": "https://user-images.githubusercontent.com/1459805/62820029-2e679f00-bb88-11e9-80de-fdf115cfd942.png",
           "colors": [
             "#3CC2BF",
             "#3CC2BF"
-          ],
-          "originalColor": false
-        },
-        {
-          "category": 24,
-          "image": "https://trello-attachments.s3.amazonaws.com/60a62a9bca5053572a669dee/48x58/a68d188ae063a20eac903fe2ca00ece5/ic_dress.png",
-          "colors": [
-            "#3E6AB5",
-            "#3E6AB5"
           ]
         },
         {
-          "category": 25,
+          "colors": [
+            "#3E6AB5",
+            "#3E6AB5"
+          ],
+          "image": "https://trello-attachments.s3.amazonaws.com/60a62a9bca5053572a669dee/48x58/a68d188ae063a20eac903fe2ca00ece5/ic_dress.png",
+          "category": 24
+        },
+        {
           "image": "https://trello-attachments.s3.amazonaws.com/60a62a9bca5053572a669dee/68x54/93b296bf55ec19d22778158bf06d2dbc/ic_shorts.png",
+          "category": 25,
           "colors": [
             "#53A2CC",
             "#53A2CC"
           ]
         },
         {
-          "category": 28,
-          "label": "Shoes",
-          "image": "https://trello-attachments.s3.amazonaws.com/60a62a9bca5053572a669dee/68x50/bf817e570f9d704dc88dad8bb29386d1/ic_shoes.png",
           "colors": [
             "#53688A",
             "#53688A"
-          ]
+          ],
+          "category": 28,
+          "image": "https://trello-attachments.s3.amazonaws.com/60a62a9bca5053572a669dee/68x50/bf817e570f9d704dc88dad8bb29386d1/ic_shoes.png",
+          "label": "Shoes"
         },
         {
           "category": 29,
@@ -56,134 +86,304 @@
           ]
         },
         {
-          "category": 30,
           "image": "https://trello-attachments.s3.amazonaws.com/60a62a9bca5053572a669dee/68x34/e20dbfd9e05fb3fbb8991d5d2213a9b0/ic_panties.png",
+          "category": 30,
           "colors": [
             "#12B58C",
             "#12B58C"
           ]
         }
-      ]
+      ],
+      "layout": "category",
+      "wrap": false,
+      "size": 1
     },
     {
-      "layout": "bannerImage",
-      "isSlider": true,
-      "autoPlay": false,
-      "showNumber": false,
-      "design": "default",
-      "showBackGround": true,
-      "radius": 2.0,
-      "items": [
-        {
-          "category": 29,
-          "image": "https://trello-attachments.s3.amazonaws.com/5f8fe6093cd3ef24d9ede5f5/1185x561/e13d41fd04e4da0833097ab4e893c8c5/Mobile_Template_1b.png",
-          "padding": 15.0
-        },
-        {
-          "category": 28,
-          "image": "https://user-images.githubusercontent.com/1459805/59846818-12672e80-938b-11e9-8184-5f7bfe66f1a2.png",
-          "padding": 15.0
-        },
-        {
-          "product": 30,
-          "image": "https://user-images.githubusercontent.com/1459805/60091808-a19b8a00-976f-11e9-9cc7-576ca05c2442.png",
-          "padding": 15.0
-        }
-      ]
-    },
-    {
-      "name": "سعيد فلاش بيع🎁 ",
-      "image": "https://trello-attachments.s3.amazonaws.com/5f8fe6093cd3ef24d9ede5f5/990x316/2bd8b7540812cdbc254129ff35667d93/sale.gif",
+      "hMargin": 9,
+      "vMargin": 30,
+      "backgroundHeight": 288,
+      "hideTitle": false,
+      "backgroundBoxFit": "contain",
+      "showCartIconColor": false,
+      "showCartButton": false,
+      "backgroundRadius": 0,
+      "hideStore": false,
+      "featured": false,
+      "cartIconRadius": 9,
+      "enableBottomAddToCart": false,
+      "cardDesign": "card",
+      "name": "Flash Sale Today ⚡️",
       "layout": "saleOff",
-      "category": 22,
-      "isSnapping": true
+      "showCountDown": true,
+      "enableRating": true,
+      "hidePrice": false,
+      "backgroundImage": "https://trello.com/1/cards/6199b77a278ed62ab8bf061d/attachments/6199e995934e467634e67c37/previews/6199e996934e467634e67c46/download/sale.png",
+      "columns": 0,
+      "showHeart": true,
+      "hPadding": 8,
+      "backgroundColor": "ffffd9e9",
+      "isSnapping": true,
+      "showCartIcon": false,
+      "vPadding": 6,
+      "spaceWidth": 156.53672329215112,
+      "showCartButtonWithQuantity": false,
+      "imageBoxfit": "cover",
+      "boxShadow": {
+        "colorOpacity": 0.1,
+        "x": 0,
+        "spreadRadius": 10,
+        "y": 6,
+        "blurRadius": 14
+      },
+      "showStockStatus": false,
+      "tag": null,
+      "imageRatio": 1.2,
+      "rows": 1,
+      "showQuantity": false,
+      "borderRadius": 12,
+      "onSale": true
     },
     {
-      "name": "مجموعات مان",
-      "image": "",
       "layout": "twoColumn",
-      "category": 21,
-      "isSnapping": true
+      "name": "Man Collections",
+      "image": ""
     },
     {
+      "marginLeft": 0,
+      "design": "static",
       "layout": "bannerImage",
+      "fit": "fitWidth",
+      "marginRight": 0,
+      "marginBottom": 0,
       "height": 0.15,
+      "marginTop": 20,
       "items": [
         {
           "image": "https://trello-attachments.s3.amazonaws.com/5fb8de4a9ffe12204a2a3607/700x263/f5d6007a5563735691c68eb12563d1e5/image.png",
           "coupon": "blackf",
-          "padding": 15.0,
-          "radius": 9.0
+          "padding": 15,
+          "radius": 9
         }
       ]
     },
     {
-      "name": "عرض الأخيرة",
+      "name": "Recent View",
       "layout": "recentView"
     },
     {
-      "name": "بلوق وظائف",
+      "name": "Our Blog Posts",
       "layout": "blog"
     },
     {
-      "name": "مجموعات الرجل",
       "layout": "staggered",
-      "limit": 20,
-      "category": 29
+      "name": "New Collections",
+      "limit": 20
     }
   ],
   "Setting": {
-    "MainColor": "#3FC1BE",
-    "FontFamily": "Roboto",
+    "MainColor": "#C19408",
     "ProductListLayout": "list",
     "StickyHeader": false,
-    "ShowChat": true
+    "FontHeader": "Cairo",
+    "ShowChat": true,
+    "FontFamily": "Roboto",
+    "TabBarConfig": {
+      "enable": true,
+      "isSafeArea": true,
+      "color": null,
+      "colorCart": null,
+      "colorIcon": null,
+      "colorActiveIcon": null,
+      "iconSize": 22.0,
+      "indicatorStyle": "none",
+      "showFloatingClip": true,
+      "showFloating": false,
+      "radiusTopLeft": 0.0,
+      "radiusTopRight": 0.0,
+      "radiusBottomLeft": 0.0,
+      "radiusBottomRight": 0.0,
+      "paddingLeft": 0.0,
+      "paddingRight": 0.0,
+      "paddingBottom": 0.0,
+      "paddingTop": 0.0,
+      "marginTop": 0.0,
+      "marginBottom": 0.0,
+      "marginLeft": 0.0,
+      "marginRight": 0.0,
+      "TabBarIndicator": {
+        "height": null,
+        "tabPosition": "bottom",
+        "topRightRadius": null,
+        "topLeftRadius": null,
+        "bottomRightRadius": null,
+        "bottomLeftRadius": null,
+        "color": null,
+        "horizontalPadding": null,
+        "verticalPadding": null,
+        "strokeWidth": null,
+        "radius": null,
+        "distanceFromCenter": null,
+        "paintingStyle": null
+      },
+      "TabBarFloating": {
+        "position": null,
+        "radius": null,
+        "color": null,
+        "location": null,
+        "width": null,
+        "height": null,
+        "elevation": null,
+        "floatingType": "rectangle"
+      }
+    }
   },
   "TabBar": [
     {
+      "key": "h666b1bhv3",
       "layout": "home",
-      "icon": "home",
-      "pos": 100,
-      "fontFamily": "CupertinoIcons",
-      "key": "p1q235ba14"
+      "icon": "assets/icons/tabs/icon-home.png",
+      "fontFamily": null,
+      "label": null,
+      "pos": 100
     },
     {
-      "pos": 200,
+      "key": "h666b1bhv3",
       "layout": "category",
-      "icon": "rectangle_grid_1x2",
-      "fontFamily": "CupertinoIcons",
-      "categoryLayout": "card",
-      "key": "hwu0rkrizt"
+      "icon": "assets/icons/tabs/icon-category.png",
+      "fontFamily": null,
+      "label": null,
+      "pos": 200,
+      "categoryLayout": "sideMenuWithSub",
+      "categories": [
+        "38",
+        "20",
+        "11",
+        "3",
+        "9",
+        "37",
+        "42"
+      ],
+      "images": null
     },
     {
-      "key": "2reihs4qzc",
-      "icon": "search",
-      "layout": "search",
+      "key": "8itgdy28os",
+      "layout": "dynamic",
+      "icon": "assets/icons/tabs/icon-brand.png",
       "fontFamily": "CupertinoIcons",
-      "pos": 300,
-      "size": 24
+      "label": null,
+      "pos": 288,
+      "configs": {
+        "HorizonLayout": [
+          {
+            "layout": "category",
+            "type": "text",
+            "wrap": false,
+            "showShortDescription": true,
+            "size": 1.0,
+            "radius": 0.0,
+            "spacing": 12.0,
+            "items": [
+              {
+                "category": "11",
+                "image": null,
+                "colors": [
+                  "#333333"
+                ],
+                "originalColor": true,
+                "keepDefaultTitle": false,
+                "showDescription": false
+              }
+            ],
+            "line": false,
+            "marginLeft": 20.0,
+            "marginRight": 10.0,
+            "marginTop": 10.0,
+            "marginBottom": 10.0,
+            "pos": 101,
+            "paddingX": 10.0,
+            "paddingY": 10.0,
+            "marginX": 0.0,
+            "marginY": 0.0,
+            "hideTitle": false,
+            "noBackground": false,
+            "imageBorderWidth": null,
+            "imageBorderColor": null,
+            "imageBorderStyle": "solid",
+            "imageSpacing": 0.0,
+            "labelFontSize": 19.0
+          },
+          {
+            "layout": "divider",
+            "thickness": 0.0,
+            "indent": 20.0,
+            "endIndent": 20.0,
+            "pos": 137
+          },
+          {
+            "layout": "category",
+            "type": "text",
+            "wrap": false,
+            "showShortDescription": true,
+            "size": 1.0,
+            "radius": 0.0,
+            "spacing": 12.0,
+            "items": [
+              {
+                "category": "11",
+                "image": null,
+                "colors": [
+                  "#333333"
+                ],
+                "originalColor": true,
+                "keepDefaultTitle": false,
+                "showDescription": false
+              }
+            ],
+            "line": false,
+            "marginLeft": 20.0,
+            "marginRight": 10.0,
+            "marginTop": 10.0,
+            "marginBottom": 10.0,
+            "pos": 172,
+            "paddingX": 10.0,
+            "paddingY": 10.0,
+            "marginX": 0.0,
+            "marginY": 0.0,
+            "hideTitle": false,
+            "noBackground": false,
+            "imageBorderWidth": null,
+            "imageBorderColor": null,
+            "imageBorderStyle": "solid",
+            "imageSpacing": 0.0,
+            "labelFontSize": 19.0
+          },
+          {
+            "layout": "divider",
+            "thickness": 0.0,
+            "indent": 20.0,
+            "endIndent": 20.0,
+            "pos": 255
+          }
+        ]
+      }
     },
     {
-      "pos": 400,
-      "icon": "bag",
       "layout": "cart",
-      "categoryLayout": "cart",
-      "key": "a2xts0oou6",
-      "fontFamily": "CupertinoIcons"
+      "icon": "assets/icons/tabs/icon-cart2.png",
+      "pos": 400,
+      "key": "h666b1bhv3"
     },
     {
+      "key": "h666b1bhv3",
       "layout": "profile",
-      "fontFamily": "CupertinoIcons",
+      "icon": "assets/icons/tabs/icon-user.png",
+      "fontFamily": null,
+      "label": null,
       "pos": 500,
-      "key": "69jw5yx12d",
-      "icon": "person"
+      "settings": null,
+      "background": null
     }
   ],
-  "searchSuggestion": [
-    "Here are some suggestions:",
-    "man",
-    "woman",
-    "dress",
-    "Stitch"
-  ]
+  "Drawer": null,
+  "AppBar": {}
 }

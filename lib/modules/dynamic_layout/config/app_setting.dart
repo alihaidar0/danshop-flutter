@@ -22,7 +22,7 @@ class AppSetting {
   AppSetting({
     this.mainColor = '#3FC1BE',
     this.fontFamily = 'Roboto',
-    this.fontHeader = 'Raleway',
+    this.fontHeader = 'Cairo',
     this.productListLayout = 'list',
     this.stickyHeader = false,
     this.showChat = true,
@@ -35,7 +35,7 @@ class AppSetting {
   AppSetting.fromJson(Map config) {
     mainColor = config['MainColor'] ?? '#3FC1BE';
     fontFamily = config['FontFamily'] ?? 'Roboto';
-    fontHeader = config['FontHeader'] ?? 'Raleway';
+    fontHeader = config['FontHeader'] ?? 'Cairo';
     productListLayout = config['ProductListLayout'] ?? 'list';
     stickyHeader = config['StickyHeader'] ?? false;
     showChat = config['ShowChat'] ?? true;

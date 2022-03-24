@@ -9,7 +9,7 @@ IconThemeData customIconTheme(IconThemeData original) {
 }
 
 ThemeData buildLightTheme(String? language,
-    [String fontFamily = 'Roboto', String fontHeader = 'Raleway']) {
+    [String fontFamily = 'Roboto', String fontHeader = 'Cairo']) {
   final base = ThemeData.light().copyWith(
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {
