@@ -171,10 +171,6 @@
       "layout": "recentView"
     },
     {
-      "name": "Our Blog Posts",
-      "layout": "blog"
-    },
-    {
       "layout": "staggered",
       "name": "New Collections",
       "limit": 20
@@ -186,7 +182,7 @@
     "StickyHeader": false,
     "FontHeader": "Cairo",
     "ShowChat": true,
-    "FontFamily": "Roboto",
+    "FontFamily": "Cairo",
     "TabBarConfig": {
       "enable": true,
       "isSafeArea": true,
@@ -242,16 +238,16 @@
       "key": "h666b1bhv3",
       "layout": "home",
       "icon": "assets/icons/tabs/icon-home.png",
-      "fontFamily": null,
-      "label": null,
+      "fontFamily": "Cairo",
+      "label": "الرئيسية",
       "pos": 100
     },
     {
       "key": "h666b1bhv3",
       "layout": "category",
       "icon": "assets/icons/tabs/icon-category.png",
-      "fontFamily": null,
-      "label": null,
+      "fontFamily": "Cairo",
+      "label": "الأصناف",
       "pos": 200,
       "categoryLayout": "sideMenuWithSub",
       "categories": [
@@ -269,8 +265,8 @@
       "key": "8itgdy28os",
       "layout": "dynamic",
       "icon": "assets/icons/tabs/icon-brand.png",
-      "fontFamily": "CupertinoIcons",
-      "label": null,
+      "fontFamily": "Cairo",
+      "label": "الماركات",
       "pos": 288,
       "configs": {
         "HorizonLayout": [
@@ -371,14 +367,16 @@
       "layout": "cart",
       "icon": "assets/icons/tabs/icon-cart2.png",
       "pos": 400,
-      "key": "h666b1bhv3"
+      "key": "h666b1bhv3",
+      "fontFamily": "Cairo",
+      "label": "السلة"
     },
     {
       "key": "h666b1bhv3",
       "layout": "profile",
       "icon": "assets/icons/tabs/icon-user.png",
-      "fontFamily": null,
-      "label": null,
+      "fontFamily": "Cairo",
+      "label": "الحساب",
       "pos": 500,
       "settings": null,
       "background": null

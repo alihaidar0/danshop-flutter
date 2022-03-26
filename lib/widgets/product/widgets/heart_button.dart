@@ -30,7 +30,7 @@ class HeartButton extends StatelessWidget {
                 backgroundColor: Colors.white.withOpacity(0.3),
                 child: Icon(
                   CupertinoIcons.heart,
-                  color: Colors.grey.shade400,
+                  color: color,
                   size: size ?? 16.0,
                 ),
               ),

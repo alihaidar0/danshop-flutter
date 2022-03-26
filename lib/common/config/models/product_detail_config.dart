@@ -58,7 +58,7 @@ class ProductDetailConfig {
   });
 
   ProductDetailConfig.fromJson(Map config) {
-    height = Tools.formatDouble(config['height']) ?? 0.4;
+    height = Tools.formatDouble(config['height']) ?? 0.5;
     marginTop = Tools.formatDouble(config['marginTop']) ?? 0.0;
     safeArea = config['safeArea'] ?? false;
     showVideo = config['showVideo'] ?? true;

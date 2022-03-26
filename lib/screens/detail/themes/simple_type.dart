@@ -131,7 +131,7 @@ class _SimpleLayoutState extends State<SimpleLayout>
                           child: IconButton(
                             icon: const Icon(
                               Icons.close,
-                              color: kGrey400,
+                              color: Colors.black,
                             ),
                             onPressed: () {
                               context
@@ -147,7 +147,7 @@ class _SimpleLayoutState extends State<SimpleLayout>
                           HeartButton(
                             product: product,
                             size: 18.0,
-                            color: kGrey400,
+                            color: Colors.black,
                           ),
                         Padding(
                           padding: const EdgeInsets.all(12),
@@ -155,7 +155,7 @@ class _SimpleLayoutState extends State<SimpleLayout>
                             backgroundColor: Colors.white.withOpacity(0.3),
                             child: IconButton(
                               icon: const Icon(Icons.more_vert, size: 19),
-                              color: kGrey400,
+                              color: Colors.black,
                               onPressed: () => ProductDetailScreen.showMenu(
                                   context, widget.product,
                                   isLoading: widget.isLoading),
@@ -165,7 +165,10 @@ class _SimpleLayoutState extends State<SimpleLayout>
                       ],
                       flexibleSpace: kIsWeb
                           ? const SizedBox()
-                          : ProductImageSlider(product: product),
+                          : Padding(
+                            padding: const EdgeInsets.only(top: 80.0),
+                            child: ProductImageSlider(product: product),
+                          ),
                     ),
                     SliverList(
                       delegate: SliverChildListDelegate(

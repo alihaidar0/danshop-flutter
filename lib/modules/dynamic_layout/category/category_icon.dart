@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 
+import '../../../common/constants.dart';
+import '../../../models/category_model.dart';
+import '../../../models/entities/back_drop_arguments.dart';
+import '../../../models/entities/category.dart';
+import '../../../routes/flux_navigate.dart';
 import '../config/category_config.dart';
 import '../config/category_item_config.dart';
 import '../helper/helper.dart';
@@ -24,18 +30,31 @@ class CategoryIcons extends StatelessWidget {
     Key? key,
   }) : super(key: key);
 
-  String? _getCategoryName({required CategoryItemConfig item}) {
-    if (config.commonItemConfig.hideTitle) {
-      return '';
-    }
-
-    if (item.keepDefaultTitle) {
-      return item.title ?? '';
-    }
-  }
+  // String? _getCategoryName({required CategoryItemConfig item}) {
+  //   if (config.commonItemConfig.hideTitle) {
+  //     return '';
+  //   }
+  //
+  //   if (item.keepDefaultTitle) {
+  //     return item.title ?? '';
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
+    final category = Provider.of<CategoryModel>(context);
+    List<Category> getListCategories() {
+      var categories = <Category>[];
+      for (var cat in category.allCategories!) {
+        if (cat.parent == '1') {
+          categories.add(cat);
+        }
+      }
+      return categories;
+    }
+
+    var _categories = getListCategories();
+
     final listItemData = config.items;
     var numberItemOnScreen = config.columns ?? crossAxisCount;
 
@@ -55,15 +74,31 @@ class CategoryIcons extends StatelessWidget {
         size;
     var items = <Widget>[];
 
-    for (var item in config.items) {
-      var name = _getCategoryName(item: item);
+    // for (var item in config.items) {
+    //   var name = _getCategoryName(item: item);
+    //   items.add(
+    //     CategoryIconItem(
+    //       onTap: () => onShowProductList(item),
+    //       iconSize: widthItem,
+    //       name: name,
+    //       itemConfig: item,
+    //       commonConfig: config.commonItemConfig,
+    //     ),
+    //   );
+    // }
 
+    for (var item in _categories) {
       items.add(
         CategoryIconItem(
-          onTap: () => onShowProductList(item),
+          onTap: () => FluxNavigate.pushNamed(
+            RouteList.backdrop,
+            arguments: BackDropArguments(
+              cateId: item.id,
+              cateName: item.name,
+            ),
+          ),
           iconSize: widthItem,
-          name: name,
-          itemConfig: item,
+          itemConfig: CategoryItemConfig(category: item.id),
           commonConfig: config.commonItemConfig,
         ),
       );
@@ -120,10 +155,10 @@ class CategoryIcons extends StatelessWidget {
             return Row(
               children: List.generate(numberItemOnScreen, (indexRow) {
                 return Expanded(
-                  child: numberItemOnScreen * indexCol + indexRow >=
-                          items.length
-                      ? const SizedBox()
-                      : items[numberItemOnScreen * indexCol + indexRow],
+                  child:
+                      numberItemOnScreen * indexCol + indexRow >= items.length
+                          ? const SizedBox()
+                          : items[numberItemOnScreen * indexCol + indexRow],
                 );
               }),
             );
