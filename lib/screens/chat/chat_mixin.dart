@@ -55,7 +55,7 @@ class ChatMixin {
                   final userModel =
                       Provider.of<UserModel>(context, listen: false);
                   if (userModel.user == null) {
-                    await Navigator.of(context).pushNamed(RouteList.login);
+                    await Navigator.of(context).pushNamed(RouteList.loginSMS);
                     return;
                   }
                   await Navigator.push(

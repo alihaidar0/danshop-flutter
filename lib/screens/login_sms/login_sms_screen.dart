@@ -229,6 +229,63 @@ class _LoginSMSState extends State<LoginSMSScreen>
                               }
                             },
                           ),
+                          Padding(
+                            padding:
+                            const EdgeInsets.symmetric(vertical: 12.0),
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.of(context).pushNamed(RouteList.login);
+                              },
+                              behavior: HitTestBehavior.opaque,
+                              child: Padding(
+                                padding: const EdgeInsets.all(12.0),
+                                child: Text(
+                                  S.of(context).signInWithEmail,
+                                  style: TextStyle(
+                                    color: Theme.of(context).primaryColor,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 30.0),
+                          Column(
+                            children: <Widget>[
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: <Widget>[
+                                  Text(S.of(context).dontHaveAccount),
+                                  GestureDetector(
+                                    onTap: () {
+                                      if (kAdvanceConfig[
+                                      'EnableMembershipUltimate'] ==
+                                          true) {
+                                        Navigator.of(context).pushNamed(
+                                            RouteList
+                                                .memberShipUltimatePlans);
+                                      } else if (kAdvanceConfig[
+                                      'EnablePaidMembershipPro'] ==
+                                          true) {
+                                        Navigator.of(context).pushNamed(
+                                            RouteList.paidMemberShipProPlans);
+                                      } else {
+                                        Navigator.of(context)
+                                            .pushNamed(RouteList.register);
+                                      }
+                                    },
+                                    child: Text(
+                                      ' ${S.of(context).signup}',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Theme.of(context).primaryColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     );

@@ -504,7 +504,7 @@ mixin ProductAddonsMixin {
                     Navigator.of(context).pop();
                     Navigator.of(
                       App.fluxStoreNavigatorKey.currentContext!,
-                    ).pushNamed(RouteList.login);
+                    ).pushNamed(RouteList.loginSMS);
                   },
                   child: Text(
                     S.of(context).signIn,

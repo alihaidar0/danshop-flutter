@@ -56,7 +56,7 @@ class CategoryIconItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-            image != null
+            image != null && image != ''
                 ? Container(
                     decoration: commonConfig.imageDecoration,
                     width: iconSize,

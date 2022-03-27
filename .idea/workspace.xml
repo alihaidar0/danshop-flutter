@@ -9,14 +9,20 @@
       <change beforePath="$PROJECT_DIR$/.idea/danshop.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/danshop.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/common/config/models/product_detail_config.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/common/config/models/product_detail_config.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/config/config_ar.json" beforeDir="false" afterPath="$PROJECT_DIR$/lib/config/config_ar.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/config/config_en.json" beforeDir="false" afterPath="$PROJECT_DIR$/lib/config/config_en.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/env.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/env.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/app_init.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/app_init.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/frameworks/woocommerce/product_addons_mixin.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/woocommerce/product_addons_mixin.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/frameworks/wordpress/presentation/widgets/comments/comment_text_field.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/wordpress/presentation/widgets/comments/comment_text_field.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/menu/sidebar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/menu/sidebar.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/modules/dynamic_layout/category/category_icon.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/modules/dynamic_layout/category/category_icon.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/modules/dynamic_layout/category/category_icon_item.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/modules/dynamic_layout/category/category_icon_item.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/detail/themes/simple_type.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/detail/themes/simple_type.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/widgets/product/widgets/heart_button.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/widgets/product/widgets/heart_button.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/cart/my_cart_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/cart/my_cart_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/chat/bottom_sheet_smart_chat.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/chat/bottom_sheet_smart_chat.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/chat/chat_mixin.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/chat/chat_mixin.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/home/onboard_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/home/onboard_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/login_sms/login_sms_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/login_sms/login_sms_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/settings/settings_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/settings/settings_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/users/login_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/users/login_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/users/registration_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/users/registration_screen.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

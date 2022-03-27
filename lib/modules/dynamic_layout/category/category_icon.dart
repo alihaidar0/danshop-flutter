@@ -30,16 +30,6 @@ class CategoryIcons extends StatelessWidget {
     Key? key,
   }) : super(key: key);
 
-  // String? _getCategoryName({required CategoryItemConfig item}) {
-  //   if (config.commonItemConfig.hideTitle) {
-  //     return '';
-  //   }
-  //
-  //   if (item.keepDefaultTitle) {
-  //     return item.title ?? '';
-  //   }
-  // }
-
   @override
   Widget build(BuildContext context) {
     final category = Provider.of<CategoryModel>(context);
@@ -73,19 +63,6 @@ class CategoryIcons extends StatelessWidget {
         numberItemOnScreen *
         size;
     var items = <Widget>[];
-
-    // for (var item in config.items) {
-    //   var name = _getCategoryName(item: item);
-    //   items.add(
-    //     CategoryIconItem(
-    //       onTap: () => onShowProductList(item),
-    //       iconSize: widthItem,
-    //       name: name,
-    //       itemConfig: item,
-    //       commonConfig: config.commonItemConfig,
-    //     ),
-    //   );
-    // }
 
     for (var item in _categories) {
       items.add(

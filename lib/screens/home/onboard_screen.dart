@@ -42,7 +42,7 @@ class _OnBoardScreenState extends State<OnBoardScreen> with ChangeLanguage {
                     var prefs = await SharedPreferences.getInstance();
                     await prefs.setBool('seen', true);
                     await Navigator.pushReplacementNamed(
-                        context, RouteList.login);
+                        context, RouteList.loginSMS);
                   },
                   child: Text(
                     S.of(context).signIn,

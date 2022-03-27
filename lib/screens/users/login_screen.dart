@@ -203,7 +203,7 @@ class _LoginPageState extends BaseScreen<LoginScreen>
 
     var forgetPasswordUrl = Config().forgetPassword;
 
-    Future launchForgetPassworddWebView(String url) async {
+    Future launchForgetPasswordWebView(String url) async {
       await Navigator.push(
         context,
         MaterialPageRoute<void>(
@@ -217,7 +217,7 @@ class _LoginPageState extends BaseScreen<LoginScreen>
     void launchForgetPasswordURL(String? url) async {
       if (url != null && url != '') {
         /// show as webview
-        await launchForgetPassworddWebView(url);
+        await launchForgetPasswordWebView(url);
       } else {
         /// show as native
         await Navigator.push(

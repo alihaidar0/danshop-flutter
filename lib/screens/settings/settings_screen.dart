@@ -855,7 +855,7 @@ class SettingScreenState extends State<SettingScreen>
                                   if (!loggedIn) {
                                     Navigator.of(
                                       App.fluxStoreNavigatorKey.currentContext!,
-                                    ).pushNamed(RouteList.login);
+                                    ).pushNamed(RouteList.loginSMS);
                                     return;
                                   }
                                   Provider.of<UserModel>(context, listen: false)
@@ -865,7 +865,7 @@ class SettingScreenState extends State<SettingScreen>
                                     Navigator.of(
                                       App.fluxStoreNavigatorKey.currentContext!,
                                     ).pushNamedAndRemoveUntil(
-                                      RouteList.login,
+                                      RouteList.loginSMS,
                                       (route) => false,
                                     );
                                   }
@@ -979,7 +979,7 @@ class SettingScreenState extends State<SettingScreen>
     if (kLoginSetting['IsRequiredLogin'] ?? false) {
       Navigator.of(App.fluxStoreNavigatorKey.currentContext!)
           .pushNamedAndRemoveUntil(
-        RouteList.login,
+        RouteList.loginSMS,
         (route) => false,
       );
     }

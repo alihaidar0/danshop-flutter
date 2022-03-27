@@ -129,7 +129,7 @@ class _AppInitState extends BaseScreen<AppInit> {
     }
 
     if (kLoginSetting['IsRequiredLogin'] && !isLoggedIn) {
-      Navigator.of(context).pushReplacementNamed(RouteList.login);
+      Navigator.of(context).pushReplacementNamed(RouteList.loginSMS);
       return;
     }
 

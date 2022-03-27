@@ -439,7 +439,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                     } else {
                                       Navigator.of(context)
                                           .pushReplacementNamed(
-                                              RouteList.login);
+                                              RouteList.loginSMS);
                                     }
                                   },
                                   child: Text(

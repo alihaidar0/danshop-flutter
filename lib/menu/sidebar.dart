@@ -237,7 +237,7 @@ class MenuBarState extends State<SideBarMenu> {
                     Provider.of<UserModel>(context, listen: false).logout();
                     if (kLoginSetting['IsRequiredLogin'] ?? false) {
                       Navigator.of(context).pushNamedAndRemoveUntil(
-                        RouteList.login,
+                        RouteList.loginSMS,
                         (route) => false,
                       );
                     }
@@ -246,6 +246,7 @@ class MenuBarState extends State<SideBarMenu> {
                     // }
                   } else {
                     pushNavigation(RouteList.login);
+                    // pushNavigation(RouteList.loginSMS);
                   }
                 },
               );

@@ -78,7 +78,7 @@ class _CommentInputState extends State<CommentInput> {
       ),
       height: 50.0,
       child: RawMaterialButton(
-        onPressed: () => Navigator.of(context).pushNamed(RouteList.login),
+        onPressed: () => Navigator.of(context).pushNamed(RouteList.loginSMS),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(6),
         ),

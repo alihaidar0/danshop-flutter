@@ -86,7 +86,7 @@ class _MyCartState extends State<MyCart> with SingleTickerProviderStateMixin {
     //   ),
     // );
     await FluxNavigate.pushNamed(
-      RouteList.login,
+      RouteList.loginSMS,
       forceRootNavigator: true,
     ).then((value) {
       final user = Provider.of<UserModel>(context, listen: false).user;
