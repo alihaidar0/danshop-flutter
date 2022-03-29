@@ -245,8 +245,7 @@ class MenuBarState extends State<SideBarMenu> {
                     //   pushNavigation(RouteList.dashboard);
                     // }
                   } else {
-                    pushNavigation(RouteList.login);
-                    // pushNavigation(RouteList.loginSMS);
+                    pushNavigation(RouteList.loginSMS);
                   }
                 },
               );

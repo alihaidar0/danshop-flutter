@@ -86,13 +86,13 @@ class SideMenuSubCategoriesState extends State<SideMenuSubCategories> {
                   decoration: BoxDecoration(
                     color: Colors.transparent,
                     border: Border(
-                      left: BorderSide(
+                      right: BorderSide(
                         color: lang == 'ar' && selectedIndex == index
                             ? Colors.black
                             : Colors.black26,
                         width: lang == 'ar' && selectedIndex == index ? 3.0 : 0.5,
                       ),
-                      right: BorderSide(
+                      left: BorderSide(
                         color: lang != 'ar' && selectedIndex == index
                             ? Colors.black
                             : Colors.black26,

@@ -26,7 +26,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final TextEditingController _emailController = TextEditingController();
 
-  String? firstName, lastName, emailAddress, phoneNumber, password;
+  String? firstName, lastName, emailAddress, phoneNumber, password, gender;
   bool? isVendor = false;
   bool isChecked = false;
 
@@ -40,6 +40,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final phoneNumberNode = FocusNode();
   final emailNode = FocusNode();
   final passwordNode = FocusNode();
+
+  List genders = ['male', 'female'];
+  String select = '';
+
+  Row addRadioButton(int btnValue, String title) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: <Widget>[
+        Radio<String>(
+          activeColor: Theme.of(context).primaryColor,
+          value: genders[btnValue],
+          groupValue: select,
+          onChanged: (value) {
+            setState(() {
+              select = value!;
+            });
+          },
+        ),
+        Text(title)
+      ],
+    );
+  }
 
   void _welcomeDiaLog(User user) {
     Provider.of<CartModel>(context, listen: false).setUser(user);
@@ -134,6 +156,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     String? phoneNumber,
     String? emailAddress,
     String? password,
+    String? gender,
     bool? isVendor,
   }) async {
     if (firstName == null ||
@@ -144,6 +167,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             requirePhoneNumberWhenRegister &&
             phoneNumber == null)) {
       _snackBar(S.of(context).pleaseInputFillAllFields);
+    } else if (gender != 'male' && gender != 'female') {
+      _snackBar(S.of(context).pleaseSelectGender);
     } else if (isChecked == false) {
       _snackBar(S.of(context).pleaseAgreeTerms);
     } else {
@@ -163,6 +188,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         firstName: firstName,
         lastName: lastName,
         phoneNumber: phoneNumber,
+        gender: gender,
         success: _welcomeDiaLog,
         fail: _snackBar,
         isVendor: isVendor,
@@ -207,7 +233,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                             ),
                           ),
                           const SizedBox(
-                            height: 30.0,
+                            height: 20.0,
                           ),
                           CustomTextField(
                             key: const Key('registerFirstNameField'),
@@ -221,7 +247,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               hintText: S.of(context).enterYourFirstName,
                             ),
                           ),
-                          const SizedBox(height: 20.0),
+                          const SizedBox(height: 10.0),
                           CustomTextField(
                             key: const Key('registerLastNameField'),
                             autofillHints: const [AutofillHints.familyName],
@@ -238,7 +264,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                             ),
                           ),
                           if (showPhoneNumberWhenRegister)
-                            const SizedBox(height: 20.0),
+                            const SizedBox(height: 10.0),
                           if (showPhoneNumberWhenRegister)
                             CustomTextField(
                               key: const Key('registerPhoneField'),
@@ -255,7 +281,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               ),
                               keyboardType: TextInputType.phone,
                             ),
-                          const SizedBox(height: 20.0),
+                          const SizedBox(height: 10.0),
                           CustomTextField(
                             key: const Key('registerEmailField'),
                             focusNode: emailNode,
@@ -268,7 +294,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 labelText: S.of(context).enterYourEmail),
                             hintText: S.of(context).enterYourEmail,
                           ),
-                          const SizedBox(height: 20.0),
+                          const SizedBox(height: 10.0),
                           CustomTextField(
                             key: const Key('registerPasswordField'),
                             focusNode: passwordNode,
@@ -281,7 +307,17 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               hintText: S.of(context).enterYourPassword,
                             ),
                           ),
-                          const SizedBox(height: 20.0),
+                          const SizedBox(height: 10.0),
+                          Text(
+                            S.of(context).gender,
+                            style: Theme.of(context).textTheme.bodyText1,
+                          ),
+                          Row(
+                            children: <Widget>[
+                              addRadioButton(0, S.of(context).male),
+                              addRadioButton(1, S.of(context).female),
+                            ],
+                          ),
                           if (kVendorConfig['VendorRegister'] == true &&
                               (appModel.vendorType == VendorType.multi ||
                                   serverConfig['type'] == 'listeo'))
@@ -404,6 +440,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                           phoneNumber: phoneNumber,
                                           emailAddress: emailAddress,
                                           password: password,
+                                          gender: select,
                                           isVendor: isVendor,
                                         );
                                       },

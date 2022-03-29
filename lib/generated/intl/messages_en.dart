@@ -400,6 +400,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Feature Products"),
         "featured": MessageLookupByLibrary.simpleMessage("Featured"),
         "features": MessageLookupByLibrary.simpleMessage("Features"),
+        "female": MessageLookupByLibrary.simpleMessage("Female"),
         "fileIsTooBig": MessageLookupByLibrary.simpleMessage(
             "The file is too big. Please choose a smaller file!"),
         "fileUploadFailed":
@@ -425,6 +426,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "from": MessageLookupByLibrary.simpleMessage("From"),
         "fullName": MessageLookupByLibrary.simpleMessage("Full name"),
         "gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
+        "gender": MessageLookupByLibrary.simpleMessage("Gender"),
         "generalSetting":
             MessageLookupByLibrary.simpleMessage("General Setting"),
         "german": MessageLookupByLibrary.simpleMessage("German"),
@@ -530,6 +532,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Login to your account"),
         "logout": MessageLookupByLibrary.simpleMessage("Logout"),
         "malay": MessageLookupByLibrary.simpleMessage("Malay"),
+        "male": MessageLookupByLibrary.simpleMessage("Male"),
         "manCollections":
             MessageLookupByLibrary.simpleMessage("Man Collections"),
         "manageStock": MessageLookupByLibrary.simpleMessage("Manage stock"),
@@ -710,6 +713,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Please select a location"),
         "pleaseSelectAllAttributes": MessageLookupByLibrary.simpleMessage(
             "Please choose an option for each attribute of the product"),
+        "pleaseSelectGender":
+            MessageLookupByLibrary.simpleMessage("Please select gender"),
         "pleaseSelectImages":
             MessageLookupByLibrary.simpleMessage("Please select images"),
         "pleaseSelectRequiredOptions": MessageLookupByLibrary.simpleMessage(

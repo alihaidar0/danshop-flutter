@@ -395,6 +395,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "featureProducts": MessageLookupByLibrary.simpleMessage("منتجات مميزة"),
         "featured": MessageLookupByLibrary.simpleMessage("متميز"),
         "features": MessageLookupByLibrary.simpleMessage("المميزات"),
+        "female": MessageLookupByLibrary.simpleMessage("أنثى"),
         "fileIsTooBig": MessageLookupByLibrary.simpleMessage(
             "الملف كبير جدًا. الرجاء اختيار ملف أصغر!"),
         "fileUploadFailed":
@@ -420,6 +421,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "from": MessageLookupByLibrary.simpleMessage("من"),
         "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
         "gallery": MessageLookupByLibrary.simpleMessage("صالة عرض"),
+        "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
         "generalSetting":
             MessageLookupByLibrary.simpleMessage("الإعدادات العامة"),
         "german": MessageLookupByLibrary.simpleMessage("ألماني"),
@@ -525,6 +527,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تسجيل الدخول إلى حسابك"),
         "logout": MessageLookupByLibrary.simpleMessage("الخروج"),
         "malay": MessageLookupByLibrary.simpleMessage("لغة الملايو"),
+        "male": MessageLookupByLibrary.simpleMessage("ذكر"),
         "manCollections": MessageLookupByLibrary.simpleMessage("مجموعات الرجل"),
         "manageStock": MessageLookupByLibrary.simpleMessage("إدارة المخزون"),
         "map": MessageLookupByLibrary.simpleMessage("خريطة"),
@@ -708,6 +711,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("يرجى تحديد موقع"),
         "pleaseSelectAllAttributes": MessageLookupByLibrary.simpleMessage(
             "Please choose an option for each attribute of the product"),
+        "pleaseSelectGender":
+            MessageLookupByLibrary.simpleMessage("الرجاء اختيار الجنس"),
         "pleaseSelectImages":
             MessageLookupByLibrary.simpleMessage("الرجاء تحديد الصور"),
         "pleaseSelectRequiredOptions": MessageLookupByLibrary.simpleMessage(

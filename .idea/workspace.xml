@@ -5,11 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f124af4e-f4fa-4e01-8a80-f34276a94a24" name="Default Changelist" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/danshop.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/danshop.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/env.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/env.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/frameworks/magento/services/magento_service.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/magento/services/magento_service.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/frameworks/opencart/services/opencart_service.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/opencart/services/opencart_service.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/frameworks/woocommerce/services/woo_commerce.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/woocommerce/services/woo_commerce.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/frameworks/wordpress/services/wordpress_service.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/wordpress/services/wordpress_service.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/generated/intl/messages_ar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/generated/intl/messages_ar.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/generated/intl/messages_en.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/generated/intl/messages_en.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/generated/l10n.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/generated/l10n.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/l10n/intl_ar.arb" beforeDir="false" afterPath="$PROJECT_DIR$/lib/l10n/intl_ar.arb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/l10n/intl_en.arb" beforeDir="false" afterPath="$PROJECT_DIR$/lib/l10n/intl_en.arb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/menu/sidebar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/menu/sidebar.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/models/user_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/models/user_model.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/categories/layouts/side_menu_with_sub.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/categories/layouts/side_menu_with_sub.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/screens/users/registration_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/users/registration_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/services/base_services.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/services/base_services.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/widgets/product/product_card_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/widgets/product/product_card_view.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

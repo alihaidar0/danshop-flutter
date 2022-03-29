@@ -753,5 +753,9 @@
 	"bleHasNotBeenEnabled": "Bluetooth has not been enabled",
 	"orderConfirmation": "Order Confirmation",
 	"orderConfirmationMsg": "Are you sure to create the order?",
-	"thisProductNotSupport": "This product is not support"
+	"thisProductNotSupport": "This product is not support",
+	"gender": "Gender",
+	"male": "Male",
+	"female": "Female",
+	"pleaseSelectGender": "Please select gender"
 }

@@ -910,6 +910,7 @@ class MagentoService extends BaseServices {
     String? username,
     String? password,
     String? phoneNumber,
+    String? gender,
     bool isVendor = false,
   }) async {
     try {
@@ -919,7 +920,8 @@ class MagentoService extends BaseServices {
                 'customer': {
                   'email': username,
                   'firstname': firstName,
-                  'lastname': lastName
+                  'lastname': lastName,
+                  'gender': gender,
                 },
                 'password': password
               }),

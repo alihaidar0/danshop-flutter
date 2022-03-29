@@ -753,5 +753,9 @@
 	"orderConfirmation": "تأكيد الطلب",
 	"orderConfirmationMsg": "هل أنت متأكد من إنشاء الطلب؟",
 	"invoice": "فاتورة",
-	"thisProductNotSupport": "هذا المنتج لا يدعم"
+	"thisProductNotSupport": "هذا المنتج لا يدعم",
+	"gender": "الجنس",
+	"male": "ذكر",
+	"female": "أنثى",
+	"pleaseSelectGender": "الرجاء اختيار الجنس"
 }
