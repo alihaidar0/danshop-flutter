@@ -1,5 +1,6 @@
 import 'package:country_pickers/country_pickers.dart';
 import 'package:flutter/material.dart';
+import 'package:html/parser.dart';
 import 'package:provider/provider.dart';
 
 import '../common/config.dart';
@@ -376,7 +377,8 @@ abstract class BaseFrameworks {
     return ChangeNotifierProvider<SearchModel>(
       create: (context) => SearchModel(),
       builder: (context, _) {
-        return SearchScreen(key: const Key('search'), isModal: Navigator.canPop(context));
+        return SearchScreen(
+            key: const Key('search'), isModal: Navigator.canPop(context));
       },
     );
   }

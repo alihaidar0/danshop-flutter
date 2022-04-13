@@ -25,8 +25,8 @@ class CategoryIconItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final disableBackground =
-        (commonConfig.noBackground ?? false) || commonConfig.originalColor;
+    // final disableBackground =
+    // (commonConfig.noBackground ?? false) || commonConfig.originalColor;
     final categoryList = Provider.of<CategoryModel>(context).categoryList;
 
     String id = itemConfig!.category;
@@ -90,7 +90,7 @@ class CategoryIconItem extends StatelessWidget {
                       ),
                       child: ClipRRect(
                         borderRadius:
-                        BorderRadius.circular(commonConfig.radius ?? 10),
+                            BorderRadius.circular(commonConfig.radius ?? 10),
                         child: FluxImage(
                           imageUrl: image,
                           color: (itemConfig!.originalColor ?? true) ||

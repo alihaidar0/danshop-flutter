@@ -164,109 +164,112 @@ class _ProductImageSliderState extends State<ProductImageSlider> {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         return FlexibleSpaceBar(
-          background: Stack(
-            children: [
-              Positioned.fill(
-                child: Listener(
-                  onPointerDown: (_) => _updateLastInteraction(),
-                  onPointerMove: (_) => _updateLastInteraction(),
-                  onPointerHover: (_) => _updateLastInteraction(),
-                  child: PageView.builder(
-                    controller: _pageController,
-                    itemCount: itemList.length,
-                    onPageChanged: (index) {
-                      _currentPage = index;
-                      setState(() {});
-                    },
-                    itemBuilder: (BuildContext context, int index) {
-                      if (hasVideo && index == 0) {
-                        return FeatureVideoPlayer(
-                          url: itemList[index],
-                          autoPlay: true,
-                        );
-                      }
-                      return GestureDetector(
-                        onTap: () => _onShowGallery(context, index),
-                        child: Hero(
-                          tag: 'slider_hero_tag_${itemList[index]}',
-                          child: ImageTools.image(
+          background: Padding(
+            padding: const EdgeInsets.only(bottom: 80.0),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: Listener(
+                    onPointerDown: (_) => _updateLastInteraction(),
+                    onPointerMove: (_) => _updateLastInteraction(),
+                    onPointerHover: (_) => _updateLastInteraction(),
+                    child: PageView.builder(
+                      controller: _pageController,
+                      itemCount: itemList.length,
+                      onPageChanged: (index) {
+                        _currentPage = index;
+                        setState(() {});
+                      },
+                      itemBuilder: (BuildContext context, int index) {
+                        if (hasVideo && index == 0) {
+                          return FeatureVideoPlayer(
                             url: itemList[index],
-                            fit: ImageTools.boxFit(kProductDetail.boxFit),
-                            size: kSize.large,
-                            width: constraints.maxWidth,
-                            hidePlaceHolder: true,
-                            forceWhiteBackground:
-                                kProductDetail.forceWhiteBackground,
+                            autoPlay: true,
+                          );
+                        }
+                        return GestureDetector(
+                          onTap: () => _onShowGallery(context, index),
+                          child: Hero(
+                            tag: 'slider_hero_tag_${itemList[index]}',
+                            child: ImageTools.image(
+                              url: itemList[index],
+                              fit: ImageTools.boxFit(kProductDetail.boxFit),
+                              size: kSize.large,
+                              width: constraints.maxWidth,
+                              hidePlaceHolder: true,
+                              forceWhiteBackground:
+                                  kProductDetail.forceWhiteBackground,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                if (_currentPage != 0 && kProductDetail.sliderShowGoBackButton)
+                  Align(
+                    alignment: const Alignment(-1, 0.92),
+                    child: GestureDetector(
+                      onTap: () {
+                        _pageController.goTo(0);
+                      },
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          color: Colors.white30,
+                          borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(23.0),
+                            bottomRight: Radius.circular(23.0),
                           ),
                         ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-              if (_currentPage != 0 && kProductDetail.sliderShowGoBackButton)
-                Align(
-                  alignment: const Alignment(-1, 0.92),
-                  child: GestureDetector(
-                    onTap: () {
-                      _pageController.goTo(0);
-                    },
-                    child: Container(
-                      decoration: const BoxDecoration(
-                        color: Colors.white30,
-                        borderRadius: BorderRadius.only(
-                          topRight: Radius.circular(23.0),
-                          bottomRight: Radius.circular(23.0),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 4.0, horizontal: 8.0),
+                        child: const Icon(
+                          CupertinoIcons.arrow_left,
+                          color: Colors.white,
+                          size: 16,
                         ),
                       ),
+                    ),
+                  ),
+                if (kProductDetail.sliderIndicatorType ==
+                    SliderIndicatorType.number)
+                  Align(
+                    alignment: const Alignment(0.95, 0.92),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white24,
+                        borderRadius: BorderRadius.circular(23.0),
+                      ),
                       padding: const EdgeInsets.symmetric(
-                          vertical: 4.0, horizontal: 8.0),
-                      child: const Icon(
-                        CupertinoIcons.arrow_left,
-                        color: Colors.white,
-                        size: 16,
+                          horizontal: 8.0, vertical: 4.0),
+                      child: Text(
+                        '${_currentPage + 1}/${itemList.length}',
+                        style: const TextStyle(
+                          color: Colors.black87,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              if (kProductDetail.sliderIndicatorType ==
-                  SliderIndicatorType.number)
-                Align(
-                  alignment: const Alignment(0.95, 0.92),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white24,
-                      borderRadius: BorderRadius.circular(23.0),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 8.0, vertical: 4.0),
-                    child: Text(
-                      '${_currentPage + 1}/${itemList.length}',
-                      style: const TextStyle(
-                        color: Colors.black87,
+                if (kProductDetail.sliderIndicatorType == SliderIndicatorType.dot)
+                  Positioned(
+                    bottom: 16.0,
+                    right: 16.0,
+                    left: 16.0,
+                    child: SmoothPageIndicator(
+                      controller: _pageController,
+                      count: itemList.length,
+                      effect: const ScrollingDotsEffect(
+                        dotWidth: 5.0,
+                        dotHeight: 5.0,
+                        spacing: 15.0,
+                        fixedCenter: true,
+                        dotColor: Colors.black45,
+                        activeDotColor: Colors.white,
                       ),
                     ),
                   ),
-                ),
-              if (kProductDetail.sliderIndicatorType == SliderIndicatorType.dot)
-                Positioned(
-                  bottom: 16.0,
-                  right: 16.0,
-                  left: 16.0,
-                  child: SmoothPageIndicator(
-                    controller: _pageController,
-                    count: itemList.length,
-                    effect: const ScrollingDotsEffect(
-                      dotWidth: 5.0,
-                      dotHeight: 5.0,
-                      spacing: 15.0,
-                      fixedCenter: true,
-                      dotColor: Colors.black45,
-                      activeDotColor: Colors.white,
-                    ),
-                  ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },

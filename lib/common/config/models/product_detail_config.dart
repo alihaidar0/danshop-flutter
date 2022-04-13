@@ -83,7 +83,7 @@ class ProductDetailConfig {
     showAddToCartInSearchResult =
         config['showAddToCartInSearchResult'] ?? false;
     productListItemHeight = config['productListItemHeight'] ?? 125;
-    boxFit = config['boxFit'] ?? 'cover';
+    boxFit = config['boxFit'] ?? 'fitHeight';
     sliderShowGoBackButton = config['SliderShowGoBackButton'] ?? true;
     sliderIndicatorType =
         '${config['SliderIndicatorType']}'.toSliderIndicatorType();
