@@ -9,10 +9,6 @@
       <change beforePath="$PROJECT_DIR$/.idea/danshop.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/danshop.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/common/config/models/product_detail_config.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/common/config/models/product_detail_config.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/frameworks/frameworks.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/frameworks/frameworks.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/modules/dynamic_layout/category/category_icon_item.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/modules/dynamic_layout/category/category_icon_item.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/screens/detail/widgets/product_image_slider.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/screens/detail/widgets/product_image_slider.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
