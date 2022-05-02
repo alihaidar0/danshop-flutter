@@ -14,8 +14,13 @@ class Category {
   String? image;
   String? parent;
   String? slug;
+  bool? isActive;
   int? totalProduct;
   List<Product>? products;
+
+  Category(
+      this.isActive
+      );
 
   Category.fromListingJson(Map<String, dynamic>? parsedJson) {
     try {
@@ -97,6 +102,7 @@ class Category {
     try {
       id = '${parsedJson['id']}';
       name = parsedJson['name'];
+      isActive = parsedJson['is_active'];
       image = parsedJson['image'] ?? kDefaultImage;
       parent = '${parsedJson['parent_id']}';
       totalProduct = parsedJson['product_count'];

@@ -69,94 +69,132 @@ class _ReviewState extends BaseScreen<ReviewScreen> {
             Container(
                 height: 1, decoration: const BoxDecoration(color: kGrey200)),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20.0),
+              padding: const EdgeInsets.symmetric(vertical: 10.0),
               child: Text(S.of(context).orderDetail,
                   style: const TextStyle(fontSize: 18)),
             ),
-            ...getProducts(model, context),
+            Container(
+              decoration: BoxDecoration(
+                border:
+                    Border.all(color: Theme.of(context).primaryColor, width: 2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                children: getProducts(model, context),
+              ),
+            ),
+            // ...getProducts(model, context),
             const SizedBox(height: 20),
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Text(
-                    S.of(context).subtotal,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Theme.of(context).colorScheme.secondary,
-                    ),
-                  ),
-                  Text(
-                    PriceTools.getCurrencyFormatted(
-                        model.getSubTotal(), currencyRate,
-                        currency: model.currency)!,
-                    style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                          fontSize: 14,
-                          color: Theme.of(context).colorScheme.secondary,
-                        ),
-                  )
-                ],
-              ),
+              padding: const EdgeInsets.symmetric(vertical: 10.0),
+              child: Text(S.of(context).financialDetails,
+                  style: const TextStyle(fontSize: 18)),
             ),
-            Services().widget.renderShippingMethodInfo(context),
-            if (model.getCoupon() != '')
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      S.of(context).discount,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Theme.of(context).colorScheme.secondary,
-                      ),
-                    ),
-                    Text(
-                      model.getCoupon(),
-                      style: Theme.of(context).textTheme.subtitle1!.copyWith(
+            Container(
+              decoration: BoxDecoration(
+                border:
+                Border.all(color: Theme.of(context).primaryColor, width: 2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                children: [
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          S.of(context).subtotal,
+                          style: TextStyle(
                             fontSize: 14,
                             color: Theme.of(context).colorScheme.secondary,
-                            fontWeight: FontWeight.w600,
                           ),
-                    )
-                  ],
-                ),
-              ),
-            Services().widget.renderTaxes(taxModel, context),
-            Services().widget.renderRewardInfo(context),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  Text(
-                    S.of(context).total,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Theme.of(context).colorScheme.secondary,
+                        ),
+                        Text(
+                          PriceTools.getCurrencyFormatted(
+                              model.getSubTotal(), currencyRate,
+                              currency: model.currency)!,
+                          style: Theme.of(context)
+                              .textTheme
+                              .subtitle1!
+                              .copyWith(
+                                fontSize: 14,
+                                color: Theme.of(context).colorScheme.secondary,
+                              ),
+                        )
+                      ],
                     ),
                   ),
-                  Text(
-                    PriceTools.getCurrencyFormatted(
-                        model.getTotal(), currencyRate,
-                        currency: model.currency)!,
-                    style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                          fontSize: 20,
-                          color: Theme.of(context).colorScheme.secondary,
-                          fontWeight: FontWeight.w600,
-                          decoration: TextDecoration.underline,
+                  // Services().widget.renderShippingMethodInfo(context),
+                  if (model.getCoupon() != '')
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 8, horizontal: 20),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: <Widget>[
+                          Text(
+                            S.of(context).discount,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Theme.of(context).colorScheme.secondary,
+                            ),
+                          ),
+                          Text(
+                            model.getCoupon(),
+                            style: Theme.of(context)
+                                .textTheme
+                                .subtitle1!
+                                .copyWith(
+                                  fontSize: 14,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          )
+                        ],
+                      ),
+                    ),
+                  Services().widget.renderTaxes(taxModel, context),
+                  Services().widget.renderRewardInfo(context),
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        Text(
+                          S.of(context).total,
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Theme.of(context).colorScheme.secondary,
+                          ),
                         ),
-                  )
+                        Text(
+                          PriceTools.getCurrencyFormatted(
+                              model.getTotal(), currencyRate,
+                              currency: model.currency)!,
+                          style: Theme.of(context)
+                              .textTheme
+                              .subtitle1!
+                              .copyWith(
+                                fontSize: 20,
+                                color: Theme.of(context).colorScheme.secondary,
+                                fontWeight: FontWeight.w600,
+                                decoration: TextDecoration.underline,
+                              ),
+                        )
+                      ],
+                    ),
+                  ),
+                  Services().widget.renderRecurringTotals(context),
                 ],
               ),
             ),
-            Services().widget.renderRecurringTotals(context),
             if (kEnableCustomerNote) ...[
               const SizedBox(height: 20),
               Text(
@@ -210,18 +248,29 @@ class _ReviewState extends BaseScreen<ReviewScreen> {
                 ),
               ),
             ]),
-            if (enabledShipping && kPaymentConfig['EnableAddress'])
-              Center(
-                  child: TextButton(
-                      onPressed: () {
-                        widget.onBack!();
-                      },
-                      child: Text(S.of(context).goBackToShipping,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              decoration: TextDecoration.underline,
-                              fontSize: 15,
-                              color: kGrey400))))
+            // if (enabledShipping && kPaymentConfig['EnableAddress'])
+            //   Center(
+            //       child: TextButton(
+            //           onPressed: () {
+            //             widget.onBack!();
+            //           },
+            //           child: Text(S.of(context).goBackToShipping,
+            //               textAlign: TextAlign.center,
+            //               style: const TextStyle(
+            //                   decoration: TextDecoration.underline,
+            //                   fontSize: 15,
+            //                   color: kGrey400))))
+            Center(
+                child: TextButton(
+                    onPressed: () {
+                      widget.onBack!();
+                    },
+                    child: Text(S.of(context).goBackToAddress,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            decoration: TextDecoration.underline,
+                            fontSize: 15,
+                            color: kGrey400))))
           ],
         );
       },

@@ -100,6 +100,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "addAName": MessageLookupByLibrary.simpleMessage("Add a name"),
         "addANewPost": MessageLookupByLibrary.simpleMessage("Add A New Post"),
         "addASlug": MessageLookupByLibrary.simpleMessage("Add a slug"),
+        "addAddress": MessageLookupByLibrary.simpleMessage("Add Address"),
         "addAnAttr": MessageLookupByLibrary.simpleMessage("Add an attribute"),
         "addListing": MessageLookupByLibrary.simpleMessage("Add Listing"),
         "addNew": MessageLookupByLibrary.simpleMessage("Add new"),
@@ -162,6 +163,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "basicInformation":
             MessageLookupByLibrary.simpleMessage("Basic Information"),
         "bengali": MessageLookupByLibrary.simpleMessage("Bengali"),
+        "bestCare": MessageLookupByLibrary.simpleMessage("Best Care"),
+        "bestDevices": MessageLookupByLibrary.simpleMessage("Best Devices"),
+        "bestMakeup": MessageLookupByLibrary.simpleMessage("Best Makeup"),
         "billingAddress":
             MessageLookupByLibrary.simpleMessage("Billing Address"),
         "bleHasNotBeenEnabled": MessageLookupByLibrary.simpleMessage(
@@ -407,6 +411,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("File upload failed!"),
         "files": MessageLookupByLibrary.simpleMessage("Files"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
+        "financialDetails":
+            MessageLookupByLibrary.simpleMessage("Financial details"),
         "finishSetup": MessageLookupByLibrary.simpleMessage("Finish setup"),
         "finnish": MessageLookupByLibrary.simpleMessage("Finnish"),
         "firstComment": MessageLookupByLibrary.simpleMessage(
@@ -557,6 +563,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "moreInformation":
             MessageLookupByLibrary.simpleMessage("More information"),
         "morning": MessageLookupByLibrary.simpleMessage("Morning"),
+        "mostFamous": MessageLookupByLibrary.simpleMessage("Most Famous"),
+        "mostSelling": MessageLookupByLibrary.simpleMessage("Most Selling"),
         "mustSelectOneItem":
             MessageLookupByLibrary.simpleMessage("Must select 1 item"),
         "myCart": MessageLookupByLibrary.simpleMessage("My Cart"),
@@ -570,6 +578,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "nearbyPlaces": MessageLookupByLibrary.simpleMessage("Nearby Places"),
         "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
+        "newest": MessageLookupByLibrary.simpleMessage("Newest"),
         "next": MessageLookupByLibrary.simpleMessage("Next"),
         "niceName": MessageLookupByLibrary.simpleMessage("Nice name"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
@@ -669,6 +678,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "paid": MessageLookupByLibrary.simpleMessage("Paid"),
         "paidStatus": MessageLookupByLibrary.simpleMessage("Paid status"),
         "password": MessageLookupByLibrary.simpleMessage("Password"),
+        "passwordError": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid password contains lower case, upper case, digits, special characters"),
         "payByWallet": MessageLookupByLibrary.simpleMessage("Pay by wallet"),
         "payNow": MessageLookupByLibrary.simpleMessage("Pay Now"),
         "payment": MessageLookupByLibrary.simpleMessage("Payment"),
@@ -711,6 +722,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please select a booking date"),
         "pleaseSelectALocation":
             MessageLookupByLibrary.simpleMessage("Please select a location"),
+        "pleaseSelectAddress":
+            MessageLookupByLibrary.simpleMessage("Please select address"),
         "pleaseSelectAllAttributes": MessageLookupByLibrary.simpleMessage(
             "Please choose an option for each attribute of the product"),
         "pleaseSelectGender":
@@ -986,7 +999,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "tapSelectLocation":
             MessageLookupByLibrary.simpleMessage("Tap to select this location"),
         "tax": MessageLookupByLibrary.simpleMessage("Tax"),
+        "taxesIncluded":
+            MessageLookupByLibrary.simpleMessage("(Taxes included)"),
         "thailand": MessageLookupByLibrary.simpleMessage("Thai"),
+        "thanksForYourRequestFromDan": MessageLookupByLibrary.simpleMessage(
+            "Thanks for your request from Dan"),
         "thisDateIsNotAvailable":
             MessageLookupByLibrary.simpleMessage("This date is not available"),
         "thisFeatureDoesNotSupportTheCurrentLanguage":

@@ -100,6 +100,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "addAName": MessageLookupByLibrary.simpleMessage("أضف اسمًا"),
         "addANewPost": MessageLookupByLibrary.simpleMessage("أضف منشور جديد"),
         "addASlug": MessageLookupByLibrary.simpleMessage("أضف سبيكة"),
+        "addAddress": MessageLookupByLibrary.simpleMessage("أضف عنوان"),
         "addAnAttr": MessageLookupByLibrary.simpleMessage("أضف سمة"),
         "addListing": MessageLookupByLibrary.simpleMessage("إضافة قائمة"),
         "addNew": MessageLookupByLibrary.simpleMessage("اضف جديد"),
@@ -120,7 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("معلومات إضافية"),
         "additionalServices":
             MessageLookupByLibrary.simpleMessage("خدمات إضافية"),
-        "address": MessageLookupByLibrary.simpleMessage("عنوان"),
+        "address": MessageLookupByLibrary.simpleMessage("العنوان"),
         "adults": MessageLookupByLibrary.simpleMessage("الكبار"),
         "afternoon": MessageLookupByLibrary.simpleMessage("بعد الظهر"),
         "agreeWithPrivacy":
@@ -162,6 +163,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "basicInformation":
             MessageLookupByLibrary.simpleMessage("معلومات اساسية"),
         "bengali": MessageLookupByLibrary.simpleMessage("بنغالي"),
+        "bestCare": MessageLookupByLibrary.simpleMessage("أفضل رعاية"),
+        "bestDevices": MessageLookupByLibrary.simpleMessage("أفضل الأجهزة"),
+        "bestMakeup": MessageLookupByLibrary.simpleMessage("أفضل مكياج"),
         "billingAddress":
             MessageLookupByLibrary.simpleMessage("عنوان وصول الفواتير"),
         "bleHasNotBeenEnabled":
@@ -371,7 +375,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "enterYourMobile": MessageLookupByLibrary.simpleMessage(
             "الرجاء إدخال رقم هاتفك المحمول"),
         "enterYourPassword":
-            MessageLookupByLibrary.simpleMessage("ادخل كلمة السري"),
+            MessageLookupByLibrary.simpleMessage("ادخل كلمة السر"),
         "enterYourPhoneNumber":
             MessageLookupByLibrary.simpleMessage("أدخل رقم هاتفك"),
         "error": m5,
@@ -402,6 +406,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("فشل تحميل الملف!"),
         "files": MessageLookupByLibrary.simpleMessage("ملفات"),
         "filter": MessageLookupByLibrary.simpleMessage("منقي"),
+        "financialDetails":
+            MessageLookupByLibrary.simpleMessage("التفاصيل المالية"),
         "finishSetup": MessageLookupByLibrary.simpleMessage("إنهاء الإعداد"),
         "finnish": MessageLookupByLibrary.simpleMessage("اللغة الفنلندية"),
         "firstComment": MessageLookupByLibrary.simpleMessage(
@@ -435,7 +441,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "goBackToAddress":
             MessageLookupByLibrary.simpleMessage("العودة إلى العنوان"),
         "goBackToReview":
-            MessageLookupByLibrary.simpleMessage("العودة إلى المراجعة"),
+            MessageLookupByLibrary.simpleMessage("العودة إلى الملخص"),
         "goBackToShipping":
             MessageLookupByLibrary.simpleMessage("العودة إلى الشحن"),
         "greaterDistance": m7,
@@ -551,6 +557,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "more": MessageLookupByLibrary.simpleMessage("...أكثر"),
         "moreInformation": MessageLookupByLibrary.simpleMessage("معلومات اكثر"),
         "morning": MessageLookupByLibrary.simpleMessage("صباح"),
+        "mostFamous": MessageLookupByLibrary.simpleMessage("الأكثر شهرة"),
+        "mostSelling": MessageLookupByLibrary.simpleMessage("الأكثر مبيعاً"),
         "mustSelectOneItem":
             MessageLookupByLibrary.simpleMessage("يجب تحديد عنصر واحد"),
         "myCart": MessageLookupByLibrary.simpleMessage("سلتي"),
@@ -564,6 +572,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "name": MessageLookupByLibrary.simpleMessage("اسم"),
         "nearbyPlaces": MessageLookupByLibrary.simpleMessage("الأماكن القريبة"),
         "newPassword": MessageLookupByLibrary.simpleMessage("كلمة مرور جديدة"),
+        "newest": MessageLookupByLibrary.simpleMessage("الأحدث"),
         "next": MessageLookupByLibrary.simpleMessage("التالى"),
         "niceName": MessageLookupByLibrary.simpleMessage("اسم جميل"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
@@ -665,6 +674,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "paid": MessageLookupByLibrary.simpleMessage("دفع"),
         "paidStatus": MessageLookupByLibrary.simpleMessage("الحالة المدفوعة"),
         "password": MessageLookupByLibrary.simpleMessage("كلمه السر"),
+        "passwordError": MessageLookupByLibrary.simpleMessage(
+            "يرجى ادخال كلمة مرور تحتوي على: أحرف صغيرة، احرف كبيرة، أرقام، رموز خاصة"),
         "payByWallet":
             MessageLookupByLibrary.simpleMessage("الدفع عن طريق المحفظة"),
         "payNow": MessageLookupByLibrary.simpleMessage("ادفع الآن"),
@@ -709,6 +720,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الرجاء تحديد تاريخ الحجز"),
         "pleaseSelectALocation":
             MessageLookupByLibrary.simpleMessage("يرجى تحديد موقع"),
+        "pleaseSelectAddress":
+            MessageLookupByLibrary.simpleMessage("يرجى تحديد عنوان"),
         "pleaseSelectAllAttributes": MessageLookupByLibrary.simpleMessage(
             "Please choose an option for each attribute of the product"),
         "pleaseSelectGender":
@@ -827,7 +840,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إعادة تعيين كلمة المرور"),
         "resetYourPassword":
             MessageLookupByLibrary.simpleMessage("اعد ضبط كلمه السر"),
-        "review": MessageLookupByLibrary.simpleMessage("إعادة المراجعة مجدداً"),
+        "review": MessageLookupByLibrary.simpleMessage("الملخص"),
         "reviewApproval":
             MessageLookupByLibrary.simpleMessage("مراجعة الموافقة"),
         "reviewPendingApproval": MessageLookupByLibrary.simpleMessage(
@@ -926,10 +939,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ابدأ الاستكشاف"),
         "startShopping": MessageLookupByLibrary.simpleMessage("ابدأ التسوق"),
         "state": MessageLookupByLibrary.simpleMessage("حالة"),
-        "stateIsRequired": MessageLookupByLibrary.simpleMessage(
-            "خانة المحافظة / الولاية / المقاطعة مطلوب"),
-        "stateProvince": MessageLookupByLibrary.simpleMessage(
-            "المحافظة / الولاية / المقاطعة"),
+        "stateIsRequired":
+            MessageLookupByLibrary.simpleMessage("خانة المحافظة مطلوبة"),
+        "stateProvince": MessageLookupByLibrary.simpleMessage("المحافظة"),
         "status": MessageLookupByLibrary.simpleMessage("الحالة"),
         "stock": MessageLookupByLibrary.simpleMessage("مخزون"),
         "stockQuantity": MessageLookupByLibrary.simpleMessage("كمية المخزون"),
@@ -974,7 +986,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "tapSelectLocation":
             MessageLookupByLibrary.simpleMessage("قم بالضغظ لاختيار المكان"),
         "tax": MessageLookupByLibrary.simpleMessage("ضريبة"),
+        "taxesIncluded": MessageLookupByLibrary.simpleMessage("(شامل الضريبة)"),
         "thailand": MessageLookupByLibrary.simpleMessage("Thai"),
+        "thanksForYourRequestFromDan":
+            MessageLookupByLibrary.simpleMessage("شكرا لطلبك من دان Dan"),
         "thisDateIsNotAvailable":
             MessageLookupByLibrary.simpleMessage("هذا التاريخ غير متوفر"),
         "thisFeatureDoesNotSupportTheCurrentLanguage":

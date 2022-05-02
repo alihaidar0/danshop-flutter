@@ -1,3 +1,4 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +12,10 @@ import '../../generated/l10n.dart';
 import '../../models/index.dart'
     show AppModel, CartModel, PointModel, User, UserModel;
 import '../../modules/vendor_on_boarding/screen_index.dart';
+import '../../services/services.dart';
 import '../../widgets/common/custom_text_field.dart';
 import '../../widgets/common/flux_image.dart';
+import 'create_account_verify.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen();
@@ -22,13 +25,15 @@ class RegistrationScreen extends StatefulWidget {
 }
 
 class _RegistrationScreenState extends State<RegistrationScreen> {
-  // final _auth = firebase_auth.FirebaseAuth.instance;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _controller = TextEditingController(text: '');
 
   String? firstName, lastName, emailAddress, phoneNumber, password, gender;
   bool? isVendor = false;
   bool isChecked = false;
+  CountryCode? countryCode;
+  String? _phone;
 
   final bool showPhoneNumberWhenRegister =
       kLoginSetting['showPhoneNumberWhenRegister'] ?? false;
@@ -41,14 +46,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final emailNode = FocusNode();
   final passwordNode = FocusNode();
 
-  List genders = ['male', 'female'];
-  String select = '';
+  List genders = [0, 1];
+  int select = 2;
 
   Row addRadioButton(int btnValue, String title) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: <Widget>[
-        Radio<String>(
+        Radio<int>(
           activeColor: Theme.of(context).primaryColor,
           value: genders[btnValue],
           groupValue: select,
@@ -122,6 +127,53 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     }
   }
 
+  void onPhoneNumberChange(
+      String? number,
+      String internationalizedPhoneNumber,
+      String? isoCode,
+      ) {
+    if (internationalizedPhoneNumber.isNotEmpty) {
+      setState(() {
+        phoneNumber = internationalizedPhoneNumber;
+      });
+    } else {
+      setState(() {
+        phoneNumber = null;
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    _phone = '';
+    if (LoginSMSConstants.dialCodeDefault.isNotEmpty ||
+        LoginSMSConstants.countryCodeDefault.isNotEmpty ||
+        LoginSMSConstants.nameDefault.isNotEmpty) {
+      countryCode = CountryCode(
+        code: LoginSMSConstants.countryCodeDefault.isNotEmpty
+            ? LoginSMSConstants.countryCodeDefault
+            : null,
+        dialCode: LoginSMSConstants.dialCodeDefault.isNotEmpty
+            ? LoginSMSConstants.dialCodeDefault
+            : null,
+        name: LoginSMSConstants.nameDefault.isNotEmpty
+            ? LoginSMSConstants.nameDefault
+            : null,
+      );
+    }
+    _controller.addListener(() {
+      if (_controller.text != _phone && _controller.text != '') {
+        _phone = _controller.text;
+        onPhoneNumberChange(
+          _phone,
+          '${countryCode!.dialCode}$_phone',
+          countryCode!.code,
+        );
+      }
+    });
+    super.initState();
+  }
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -156,9 +208,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     String? phoneNumber,
     String? emailAddress,
     String? password,
-    String? gender,
+    int? gender,
     bool? isVendor,
   }) async {
+    var _patternForPassword =
+        r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$';
+    var _regExpForPassword = RegExp(_patternForPassword);
+    var _patternForPhoneNumber = r'(^(?:[+0]9)?[0-9]{10,13}$)';
+    var _regExpForPhoneNumber = RegExp(_patternForPhoneNumber);
     if (firstName == null ||
         lastName == null ||
         emailAddress == null ||
@@ -167,7 +224,11 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             requirePhoneNumberWhenRegister &&
             phoneNumber == null)) {
       _snackBar(S.of(context).pleaseInputFillAllFields);
-    } else if (gender != 'male' && gender != 'female') {
+    } else if (!_regExpForPhoneNumber.hasMatch(phoneNumber!)) {
+      _snackBar(S.of(context).invalidPhoneNumber);
+    } else if (!_regExpForPassword.hasMatch(password)) {
+      _snackBar(S.of(context).passwordError);
+    } else if (gender != 0 && gender != 1) {
       _snackBar(S.of(context).pleaseSelectGender);
     } else if (isChecked == false) {
       _snackBar(S.of(context).pleaseAgreeTerms);
@@ -182,17 +243,48 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         return;
       }
 
-      await Provider.of<UserModel>(context, listen: false).createUser(
-        username: emailAddress,
-        password: password,
-        firstName: firstName,
-        lastName: lastName,
-        phoneNumber: phoneNumber,
-        gender: gender,
-        success: _welcomeDiaLog,
-        fail: _snackBar,
-        isVendor: isVendor,
-      );
+      final _service = Services();
+      await _service.api
+          .createAccountOTP(phoneNumber: phoneNumber.replaceAll('+', ''))!
+          .then((value) {
+        if (value) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CreateAccountVerifyCode(
+                phoneNumber: phoneNumber,
+              ),
+            ),
+          ).then((value) async {
+            if (value) {
+              await Provider.of<UserModel>(context, listen: false).createUser(
+                username: emailAddress,
+                password: password,
+                firstName: firstName,
+                lastName: lastName,
+                phoneNumber: phoneNumber,
+                gender: gender,
+                success: _welcomeDiaLog,
+                fail: _snackBar,
+                isVendor: isVendor,
+              );
+            }
+          });
+        } else {
+          _snackBar(S.of(context).invalidPhoneNumber);
+        }
+      });
+      // await Provider.of<UserModel>(context, listen: false).createUser(
+      //   username: emailAddress,
+      //   password: password,
+      //   firstName: firstName,
+      //   lastName: lastName,
+      //   phoneNumber: phoneNumber,
+      //   gender: gender,
+      //   success: _welcomeDiaLog,
+      //   fail: _snackBar,
+      //   isVendor: isVendor,
+      // );
     }
   }
 
@@ -233,7 +325,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                             ),
                           ),
                           const SizedBox(
-                            height: 20.0,
+                            height: 20.0
                           ),
                           CustomTextField(
                             key: const Key('registerFirstNameField'),
@@ -263,24 +355,24 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               hintText: S.of(context).enterYourLastName,
                             ),
                           ),
-                          if (showPhoneNumberWhenRegister)
-                            const SizedBox(height: 10.0),
-                          if (showPhoneNumberWhenRegister)
-                            CustomTextField(
-                              key: const Key('registerPhoneField'),
-                              focusNode: phoneNumberNode,
-                              autofillHints: const [
-                                AutofillHints.telephoneNumber
-                              ],
-                              nextNode: emailNode,
-                              showCancelIcon: true,
-                              onChanged: (value) => phoneNumber = value,
-                              decoration: InputDecoration(
-                                labelText: S.of(context).phone,
-                                hintText: S.of(context).enterYourPhoneNumber,
-                              ),
-                              keyboardType: TextInputType.phone,
-                            ),
+                          // if (showPhoneNumberWhenRegister)
+                          //   const SizedBox(height: 10.0),
+                          // if (showPhoneNumberWhenRegister)
+                          //   CustomTextField(
+                          //     key: const Key('registerPhoneField'),
+                          //     focusNode: phoneNumberNode,
+                          //     autofillHints: const [
+                          //       AutofillHints.telephoneNumber
+                          //     ],
+                          //     nextNode: emailNode,
+                          //     showCancelIcon: true,
+                          //     onChanged: (value) => phoneNumber = value,
+                          //     decoration: InputDecoration(
+                          //       labelText: S.of(context).phone,
+                          //       hintText: S.of(context).enterYourPhoneNumber,
+                          //     ),
+                          //     keyboardType: TextInputType.phone,
+                          //   ),
                           const SizedBox(height: 10.0),
                           CustomTextField(
                             key: const Key('registerEmailField'),
@@ -306,6 +398,45 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               labelText: S.of(context).enterYourPassword,
                               hintText: S.of(context).enterYourPassword,
                             ),
+                          ),
+                          const SizedBox(height: 10.0),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: <Widget>[
+                              CountryCodePicker(
+                                padding: EdgeInsets.zero,
+                                onChanged: (country) {
+                                  setState(() {
+                                    countryCode = country;
+                                    onPhoneNumberChange(
+                                      _phone,
+                                      '${countryCode!.dialCode}$_phone',
+                                      countryCode!.code,
+                                    );
+                                  });
+                                },
+                                // Initial selection and favorite can be one of code ('IT') OR dial_code('+39')
+                                initialSelection: countryCode!.code,
+
+                                //Get the country information relevant to the initial selection
+                                onInit: (code) {
+                                  countryCode = code;
+                                },
+                                backgroundColor:
+                                Theme.of(context).backgroundColor,
+                                dialogBackgroundColor:
+                                Theme.of(context).dialogBackgroundColor,
+                              ),
+                              const SizedBox(width: 8.0),
+                              Expanded(
+                                child: TextField(
+                                  decoration: InputDecoration(
+                                      labelText: S.of(context).phone),
+                                  keyboardType: TextInputType.phone,
+                                  controller: _controller,
+                                ),
+                              )
+                            ],
                           ),
                           const SizedBox(height: 10.0),
                           Text(

@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart' show IterableExtension;
-import 'package:country_pickers/country.dart' as picker_country;
-import 'package:country_pickers/country_pickers.dart' as picker;
+
+// import 'package:country_pickers/country.dart' as picker_country;
+// import 'package:country_pickers/country_pickers.dart' as picker;
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:localstorage/localstorage.dart';
@@ -9,22 +10,24 @@ import 'package:provider/provider.dart';
 import '../../../common/config.dart';
 import '../../../common/constants.dart';
 import '../../../generated/l10n.dart';
-import '../../../models/index.dart' show Address, CartModel, Country, UserModel;
+import '../../../models/index.dart'
+    show Address, CartModel, Country, User, UserModel;
 import '../../../services/index.dart';
 import '../../../widgets/common/place_picker.dart';
 import '../choose_address_screen.dart';
 
 class ShippingAddress extends StatefulWidget {
   final Function? onNext;
+  final GlobalKey<ScaffoldState> scaffoldKey;
 
-  const ShippingAddress({this.onNext});
+  const ShippingAddress({this.onNext, required this.scaffoldKey});
 
   @override
   _ShippingAddressState createState() => _ShippingAddressState();
 }
 
 class _ShippingAddressState extends State<ShippingAddress> {
-  final _formKey = GlobalKey<FormState>();
+  // final _formKey = GlobalKey<FormState>();
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _streetController = TextEditingController();
   final TextEditingController _blockController = TextEditingController();
@@ -47,6 +50,12 @@ class _ShippingAddressState extends State<ShippingAddress> {
   Address? address;
   List<Country>? countries = [];
   List<dynamic> states = [];
+  List<bool> select = List.filled(1000, false);
+
+  List<Address?> listAddress = [];
+  var selectedAddress;
+  User? user;
+  bool isLoading = true;
 
   @override
   void dispose() {
@@ -75,6 +84,7 @@ class _ShippingAddressState extends State<ShippingAddress> {
   @override
   void initState() {
     super.initState();
+    selectedAddress = null;
     Future.delayed(
       Duration.zero,
       () async {
@@ -131,6 +141,8 @@ class _ShippingAddressState extends State<ShippingAddress> {
         }
       },
     );
+    WidgetsBinding.instance!
+        .addPostFrameCallback((_) => afterFirstLayout(context));
   }
 
   Future<void> updateState(Address? address) async {
@@ -190,6 +202,85 @@ class _ShippingAddressState extends State<ShippingAddress> {
     return true;
   }
 
+  Future<void> getDataFromLocal() async {
+    final storage = LocalStorage(LocalStorageKey.address);
+    var _list = <Address?>[];
+    try {
+      final ready = await storage.ready;
+      if (ready) {
+        var data = storage.getItem('data');
+        if (data != null) {
+          for (var item in data as List) {
+            final add = Address.fromLocalJson(item);
+            _list.add(add);
+          }
+        }
+      }
+      setState(() {
+        listAddress = _list;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> getDataFromNetwork() async {
+    try {
+      var result = await Services().api.getCustomerInfo(user!.id)!;
+
+      if (result['billing'] != null) {
+        listAddress.add(result['billing']);
+      }
+    } catch (err) {
+      printLog(err);
+    }
+  }
+
+  void removeData(int index) {
+    final storage = LocalStorage(LocalStorageKey.address);
+    try {
+      var data = storage.getItem('data');
+      if (data != null) {
+        (data as List).removeAt(index);
+      }
+      storage.setItem('data', data);
+    } catch (_) {}
+    getDataFromLocal();
+  }
+
+  void afterFirstLayout(BuildContext context) {
+    getDataFromLocal();
+    final loggedIn = Provider.of<UserModel>(context, listen: false).loggedIn;
+    if (loggedIn) {
+      getUserInfo().then((_) async {
+        await getDataFromNetwork();
+        if (mounted) {
+          setState(() {
+            isLoading = false;
+          });
+        }
+      });
+    } else {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> getUserInfo() async {
+    final storage = injector<LocalStorage>();
+    final userJson = storage.getItem(kLocalKey['userInfo']!);
+    if (userJson != null) {
+      final user = await Services().api.getUserInfo(userJson['cookie']);
+      if (user != null) {
+        user.isSocial = userJson['isSocial'] ?? false;
+        setState(() {
+          this.user = user;
+        });
+      }
+    }
+  }
+
   Future<void> saveDataToLocal() async {
     final storage = LocalStorage(LocalStorageKey.address);
     var _list = <Address?>[];
@@ -245,92 +336,258 @@ class _ShippingAddressState extends State<ShippingAddress> {
     return 'The E-mail Address must be a valid email address.';
   }
 
+  Widget convertToCard(BuildContext context, Address address) {
+    final s = S.of(context);
+    return Wrap(
+      children: <Widget>[
+        Text(
+          '${s.streetName}:  ',
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
+        Text(address.street.toString()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5.0),
+          child: Text(
+            ',',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+        ),
+        Text(
+          '${s.city}:  ',
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
+        Text(address.city.toString()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5.0),
+          child: Text(
+            ',',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+        ),
+        Text(
+          '${s.stateProvince}:  ',
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
+        Text(address.state.toString()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5.0),
+          child: Text(
+            ',',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+        ),
+        Text(
+          '${s.country}:  ',
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
+        Text(address.country.toString()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5.0),
+          child: Text(
+            ',',
+            style: TextStyle(color: Theme.of(context).primaryColor),
+          ),
+        ),
+        Text(
+          '${s.zipCode}:  ',
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
+        Text(address.zipCode.toString()),
+      ],
+    );
+  }
+
+  Widget _renderBillingAddress() {
+    if (user == null || user!.billing == null) {
+      return const SizedBox();
+    }
+    final userFullName =
+        '${user!.billing!.firstName ?? ''} ${user!.billing!.lastName ?? ''}'
+            .trim();
+    return GestureDetector(
+      onTap: () {
+        // final add = Address(
+        //     firstName: (user!.billing!.firstName?.isNotEmpty ?? false)
+        //         ? user!.billing!.firstName
+        //         : user!.firstName,
+        //     lastName: (user!.billing!.lastName?.isNotEmpty ?? false)
+        //         ? user!.billing!.lastName
+        //         : user!.lastName,
+        //     email: (user!.billing!.email?.isNotEmpty ?? false)
+        //         ? user!.billing!.email
+        //         : user!.email,
+        //     street: user!.billing!.address1,
+        //     country: user!.billing!.country,
+        //     state: user!.billing!.state,
+        //     phoneNumber: user!.billing!.phone,
+        //     city: user!.billing!.city,
+        //     zipCode: user!.billing!.postCode);
+        // Provider.of<CartModel>(context, listen: false).setAddress(add);
+        // Navigator.of(context).pop();
+        // widget.callback(add);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColorLight,
+            borderRadius: BorderRadius.circular(10)),
+        width: MediaQuery.of(context).size.width,
+        padding: const EdgeInsets.all(15),
+        margin: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              S.of(context).billingAddress,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+            ),
+            const SizedBox(height: 10),
+            Text(userFullName),
+            Text(user!.billing!.phone ?? ''),
+            Text(user!.billing!.email ?? ''),
+            Text(user!.billing!.address1 ?? ''),
+            Text(user!.billing!.city ?? ''),
+            Text(user!.billing!.postCode ?? '')
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _renderShippingAddress() {
+    if (user == null || user!.shipping == null) return const SizedBox();
+    final userFullName =
+        '${user!.billing!.firstName ?? ''} ${user!.billing!.lastName ?? ''}'
+            .trim();
+    return GestureDetector(
+      onTap: () {
+        // final add = Address(
+        //   firstName: (user!.shipping!.firstName?.isNotEmpty ?? false)
+        //       ? user!.shipping!.firstName
+        //       : user!.firstName,
+        //   lastName: (user!.shipping!.lastName?.isNotEmpty ?? false)
+        //       ? user!.shipping!.lastName
+        //       : user!.lastName,
+        //   email: user!.email,
+        //   street: user!.shipping!.address1,
+        //   country: user!.shipping!.country,
+        //   state: user!.shipping!.state,
+        //   city: user!.shipping!.city,
+        //   zipCode: user!.shipping!.postCode,
+        //   phoneNumber: user!.shipping!.phone,
+        // );
+        // Provider.of<CartModel>(context, listen: false).setAddress(add);
+        // Navigator.of(context).pop();
+        // widget.callback(add);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+            color: Theme.of(context).primaryColorLight,
+            borderRadius: BorderRadius.circular(10)),
+        width: MediaQuery.of(context).size.width,
+        padding: const EdgeInsets.all(15),
+        margin: const EdgeInsets.all(10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              S.of(context).shippingAddress,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+            ),
+            const SizedBox(height: 10),
+            Text(userFullName),
+            Text(user!.shipping!.address1 ?? ''),
+            Text(user!.shipping!.city ?? ''),
+            Text(user!.shipping!.postCode ?? '')
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    var countryName = S.of(context).country;
-    if (_countryController.text.isNotEmpty) {
-      try {
-        countryName = picker.CountryPickerUtils.getCountryByIsoCode(
-                _countryController.text)
-            .name;
-      } catch (e) {
-        countryName = S.of(context).country;
-      }
-    }
-
-    if (address == null) {
-      return SizedBox(height: 100, child: kLoadingWidget(context));
-    }
-    return Form(
-      key: _formKey,
-      child: AutofillGroup(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <
-            Widget>[
-          TextFormField(
-            initialValue: address!.firstName,
-            autofillHints: const [AutofillHints.givenName],
-            decoration: InputDecoration(labelText: S.of(context).firstName),
-            textCapitalization: TextCapitalization.words,
-            textInputAction: TextInputAction.next,
-            validator: (val) {
-              return val!.isEmpty ? S.of(context).firstNameIsRequired : null;
-            },
-            onFieldSubmitted: (_) =>
-                FocusScope.of(context).requestFocus(_lastNameNode),
-            onSaved: (String? value) {
-              address!.firstName = value;
-            },
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          // _renderBillingAddress(),
+          // _renderShippingAddress(),
+          Column(
+            children: [
+              if (listAddress.isEmpty && !isLoading)
+                Center(
+                  child: Image.asset(
+                    kEmptySearch,
+                    width: 120,
+                    height: 120,
+                  ),
+                ),
+              if (listAddress.isEmpty && isLoading)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: kLoadingWidget(context),
+                ),
+              ...List.generate(listAddress.length, (index) {
+                return Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(3),
+                    border: Border.all(
+                      color: select[index]
+                          ? Theme.of(context).primaryColor
+                          : Theme.of(context).primaryColorLight,
+                      width: 3
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(3),
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          select = List.filled(1000, false);
+                          selectedAddress = listAddress[index];
+                          select[index] = !select[index];
+                        });
+                        Provider.of<CartModel>(context, listen: false)
+                            .setAddress(listAddress[index]);
+                      },
+                      child: Container(
+                        width: MediaQuery.of(context).size.width,
+                        decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColorLight),
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child:
+                                    convertToCard(context, listAddress[index]!),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  removeData(index);
+                                },
+                                child: Icon(
+                                  Icons.delete,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              })
+            ],
           ),
-          TextFormField(
-              initialValue: address!.lastName,
-              autofillHints: const [AutofillHints.familyName],
-              focusNode: _lastNameNode,
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
-              validator: (val) {
-                return val!.isEmpty ? S.of(context).lastNameIsRequired : null;
-              },
-              decoration: InputDecoration(labelText: S.of(context).lastName),
-              onFieldSubmitted: (_) =>
-                  FocusScope.of(context).requestFocus(_phoneNode),
-              onSaved: (String? value) {
-                address!.lastName = value;
-              }),
-          TextFormField(
-              initialValue: address!.phoneNumber,
-              autofillHints: const [AutofillHints.telephoneNumber],
-              focusNode: _phoneNode,
-              decoration: InputDecoration(labelText: S.of(context).phoneNumber),
-              textInputAction: TextInputAction.next,
-              validator: (val) {
-                return val!.isEmpty ? S.of(context).phoneIsRequired : null;
-              },
-              keyboardType: TextInputType.number,
-              onFieldSubmitted: (_) =>
-                  FocusScope.of(context).requestFocus(_emailNode),
-              onSaved: (String? value) {
-                address!.phoneNumber = value;
-              }),
-          TextFormField(
-              initialValue: address!.email,
-              autofillHints: const [AutofillHints.email],
-              focusNode: _emailNode,
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(labelText: S.of(context).email),
-              textInputAction: TextInputAction.done,
-              validator: (val) {
-                if (val!.isEmpty) {
-                  return S.of(context).emailIsRequired;
-                }
-                return validateEmail(val);
-              },
-              onSaved: (String? value) {
-                address!.email = value;
-              }),
-          const SizedBox(height: 10.0),
+          const SizedBox(height: 10),
           if (kPaymentConfig['allowSearchingAddress'])
             if (kGoogleAPIKey.isNotEmpty)
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Expanded(
                     child: ButtonTheme(
@@ -341,253 +598,136 @@ class _ShippingAddressState extends State<ShippingAddress> {
                           onPrimary: Theme.of(context).colorScheme.secondary,
                           primary: Theme.of(context).primaryColorLight,
                         ),
-                        onPressed: () async {
-                          final LocationResult? result =
-                              await Navigator.of(context).push(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
                             MaterialPageRoute(
-                              builder: (context) => PlacePicker(
-                                kIsWeb
-                                    ? kGoogleAPIKey['web']
-                                    : isIos
-                                        ? kGoogleAPIKey['ios']
-                                        : kGoogleAPIKey['android'],
-                              ),
+                              builder: (context) =>
+                                  ChooseAddressScreen(updateState),
                             ),
-                          ) as LocationResult;
-
-                          if (result != null) {
-                            address!.country = result.country;
-                            address!.street = result.street;
-                            address!.state = result.state;
-                            address!.city = result.city;
-                            address!.zipCode = result.zip;
-                            if (result.latLng?.latitude != null &&
-                                result.latLng?.latitude != null) {
-                              address!.mapUrl =
-                                  'https://maps.google.com/maps?q=${result.latLng?.latitude},${result.latLng?.longitude}&output=embed';
-                              address!.latitude =
-                                  result.latLng?.latitude.toString();
-                              address!.longitude =
-                                  result.latLng?.longitude.toString();
-                            }
-
-                            setState(() {
-                              _cityController.text = address!.city ?? '';
-                              _stateController.text = address!.state ?? '';
-                              _streetController.text = address!.street ?? '';
-                              _zipController.text = address!.city ?? '';
-                              _countryController.text = address!.country ?? '';
-                            });
-                            final c = Country(
-                                id: result.country, name: result.country);
-                            states = await Services().widget.loadStates(c);
-                            setState(() {});
-                          }
+                          ).then((value) => afterFirstLayout(context));
                         },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            const Icon(
-                              CupertinoIcons.arrow_up_right_diamond,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 10.0),
-                            Text(S.of(context).searchingAddress.toUpperCase()),
-                          ],
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: Text(
+                            S.of(context).addAddress.toUpperCase(),
+                          ),
                         ),
                       ),
                     ),
                   ),
+                  // ButtonTheme(
+                  //   height: 60,
+                  //   child: ElevatedButton(
+                  //     style: ElevatedButton.styleFrom(
+                  //       elevation: 0.0,
+                  //       onPrimary: Theme.of(context).colorScheme.secondary,
+                  //       primary: Theme.of(context).primaryColorLight,
+                  //     ),
+                  //     onPressed: () async {
+                  //       final LocationResult? result =
+                  //           await Navigator.of(context).push(
+                  //         MaterialPageRoute(
+                  //           builder: (context) => PlacePicker(
+                  //             kIsWeb
+                  //                 ? kGoogleAPIKey['web']
+                  //                 : isIos
+                  //                     ? kGoogleAPIKey['ios']
+                  //                     : kGoogleAPIKey['android'],
+                  //           ),
+                  //         ),
+                  //       ) as LocationResult;
+                  //
+                  //       if (result != null) {
+                  //         address!.country = result.country;
+                  //         address!.street = result.street;
+                  //         address!.state = result.state;
+                  //         address!.city = result.city;
+                  //         address!.zipCode = result.zip;
+                  //         if (result.latLng?.latitude != null &&
+                  //             result.latLng?.latitude != null) {
+                  //           address!.mapUrl =
+                  //               'https://maps.google.com/maps?q=${result.latLng?.latitude},${result.latLng?.longitude}&output=embed';
+                  //           address!.latitude =
+                  //               result.latLng?.latitude.toString();
+                  //           address!.longitude =
+                  //               result.latLng?.longitude.toString();
+                  //         }
+                  //
+                  //         setState(() {
+                  //           _cityController.text = address!.city ?? '';
+                  //           _stateController.text = address!.state ?? '';
+                  //           _streetController.text = address!.street ?? '';
+                  //           _zipController.text = address!.city ?? '';
+                  //           _countryController.text = address!.country ?? '';
+                  //         });
+                  //         final c =
+                  //             Country(id: result.country, name: result.country);
+                  //         states = await Services().widget.loadStates(c);
+                  //         setState(() {});
+                  //       }
+                  //     },
+                  //     child: Row(
+                  //       mainAxisAlignment: MainAxisAlignment.center,
+                  //       children: <Widget>[
+                  //         const Icon(
+                  //           CupertinoIcons.arrow_up_right_diamond,
+                  //           size: 18,
+                  //         ),
+                  //         const SizedBox(width: 10.0),
+                  //         Text(S.of(context).searchingAddress.toUpperCase()),
+                  //       ],
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
-          const SizedBox(height: 10),
-          ButtonTheme(
-            height: 60,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                elevation: 0.0,
-                onPrimary: Theme.of(context).colorScheme.secondary,
-                primary: Theme.of(context).primaryColorLight,
-              ),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ChooseAddressScreen(updateState),
-                  ),
-                );
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  const Icon(
-                    CupertinoIcons.person_crop_square,
-                    size: 16,
-                  ),
-                  const SizedBox(width: 10.0),
-                  Text(
-                    S.of(context).selectAddress.toUpperCase(),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            S.of(context).country,
-            style: const TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w300, color: Colors.grey),
-          ),
-          (countries!.length == 1)
-              ? Text(
-                  picker.CountryPickerUtils.getCountryByIsoCode(
-                          countries![0].code!)
-                      .name,
-                  style: const TextStyle(fontSize: 18),
-                )
-              : GestureDetector(
-                  onTap: _openCountryPickerDialog,
-                  child: Column(children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 20),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(countryName,
-                                style: const TextStyle(fontSize: 17.0)),
-                          ),
-                          const Icon(Icons.arrow_drop_down)
-                        ],
-                      ),
-                    ),
-                    const Divider(
-                      height: 1,
-                      color: kGrey900,
-                    )
-                  ]),
-                ),
-          renderStateInput(),
-          TextFormField(
-            controller: _cityController,
-            autofillHints: const [AutofillHints.addressCity],
-            focusNode: _cityNode,
-            validator: (val) {
-              return val!.isEmpty ? S.of(context).cityIsRequired : null;
-            },
-            decoration: InputDecoration(labelText: S.of(context).city),
-            textInputAction: TextInputAction.next,
-            onFieldSubmitted: (_) =>
-                FocusScope.of(context).requestFocus(_apartmentNode),
-            onSaved: (String? value) {
-              address!.city = value;
-            },
-          ),
-          TextFormField(
-              controller: _apartmentController,
-              focusNode: _apartmentNode,
-              validator: (val) {
-                return null;
-              },
-              decoration:
-                  InputDecoration(labelText: S.of(context).streetNameApartment),
-              textInputAction: TextInputAction.next,
-              onFieldSubmitted: (_) =>
-                  FocusScope.of(context).requestFocus(_blockNode),
-              onSaved: (String? value) {
-                address!.apartment = value;
-              }),
-          TextFormField(
-              controller: _blockController,
-              focusNode: _blockNode,
-              validator: (val) {
-                return null;
-              },
-              decoration:
-                  InputDecoration(labelText: S.of(context).streetNameBlock),
-              textInputAction: TextInputAction.next,
-              onFieldSubmitted: (_) =>
-                  FocusScope.of(context).requestFocus(_streetNode),
-              onSaved: (String? value) {
-                address!.block = value;
-              }),
-          TextFormField(
-              controller: _streetController,
-              autofillHints: const [AutofillHints.fullStreetAddress],
-              focusNode: _streetNode,
-              validator: (val) {
-                return val!.isEmpty ? S.of(context).streetIsRequired : null;
-              },
-              decoration: InputDecoration(labelText: S.of(context).streetName),
-              textInputAction: TextInputAction.next,
-              onFieldSubmitted: (_) =>
-                  FocusScope.of(context).requestFocus(_zipNode),
-              onSaved: (String? value) {
-                address!.street = value;
-              }),
-          TextFormField(
-              controller: _zipController,
-              autofillHints: const [AutofillHints.postalCode],
-              focusNode: _zipNode,
-              validator: (val) {
-                return val!.isEmpty ? S.of(context).zipCodeIsRequired : null;
-              },
-              keyboardType:
-                  (kPaymentConfig['EnableAlphanumericZipCode'] ?? false)
-                      ? TextInputType.text
-                      : TextInputType.number,
-              textInputAction: TextInputAction.done,
-              decoration: InputDecoration(labelText: S.of(context).zipCode),
-              onSaved: (String? value) {
-                address!.zipCode = value;
-              }),
           const SizedBox(height: 20),
-          Row(children: [
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                elevation: 0.0,
-                primary: Theme.of(context).primaryColorLight,
-              ),
-              onPressed: () {
-                if (!checkToSave()) return;
-                if (_formKey.currentState!.validate()) {
-                  _formKey.currentState!.save();
-                  Provider.of<CartModel>(context, listen: false)
-                      .setAddress(address);
-                  saveDataToLocal();
-                }
-              },
-              child: Text(
-                S.of(context).saveAddress.toUpperCase(),
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Theme.of(context).colorScheme.secondary,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                child: ButtonTheme(
+                  height: 45,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      onPrimary: Colors.white,
+                      primary: Theme.of(context).primaryColor,
+                    ),
+                    onPressed: _onNext,
+                    child: Text((kPaymentConfig['EnableShipping']
+                        ? S.of(context).continueToShipping
+                        : (kPaymentConfig['EnableReview'] ?? true)
+                        ? S.of(context).continueToReview
+                        : S.of(context).continueToPayment)
+                        .toUpperCase(),),
+                  ),
                 ),
               ),
-            ),
-            Container(width: 20),
-            Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  elevation: 0.0,
-                  onPrimary: Colors.white,
-                  primary: Theme.of(context).primaryColor,
-                ),
-                onPressed: _onNext,
-                child: Text(
-                    (kPaymentConfig['EnableShipping']
-                            ? S.of(context).continueToShipping
-                            : (kPaymentConfig['EnableReview'] ?? true)
-                                ? S.of(context).continueToReview
-                                : S.of(context).continueToPayment)
-                        .toUpperCase(),
-                    style: const TextStyle(fontSize: 12)),
-              ),
-            )
-          ]),
+              // ElevatedButton(
+              //   style: ElevatedButton.styleFrom(
+              //     elevation: 0.0,
+              //     onPrimary: Colors.white,
+              //     primary: Theme.of(context).primaryColor,
+              //   ),
+              //   onPressed: _onNext,
+              //   child: Padding(
+              //     padding: const EdgeInsets.symmetric(horizontal: 30.0),
+              //     child: Text(
+              //         (kPaymentConfig['EnableShipping']
+              //                 ? S.of(context).continueToShipping
+              //                 : (kPaymentConfig['EnableReview'] ?? true)
+              //                     ? S.of(context).continueToReview
+              //                     : S.of(context).continueToPayment)
+              //             .toUpperCase(),
+              //         style: const TextStyle(fontSize: 12)),
+              //   ),
+              // )
+            ],
+          ),
           const SizedBox(height: 50),
-        ]),
+        ],
       ),
     );
   }
@@ -601,12 +741,30 @@ class _ShippingAddressState extends State<ShippingAddress> {
   /// on tap to Next Button
   void _onNext() {
     {
-      if (_formKey.currentState!.validate()) {
-        _formKey.currentState!.save();
+      if (selectedAddress != null) {
         Provider.of<CartModel>(context, listen: false).setAddress(address);
         _loadShipping(beforehand: false);
         widget.onNext!();
+      } else {
+        _snackBar(S.of(context).pleaseSelectAddress);
       }
+    }
+  }
+
+  void _snackBar(String text) {
+    if (mounted) {
+      final snackBar = SnackBar(
+        content: Text(text),
+        duration: const Duration(seconds: 10),
+        action: SnackBarAction(
+          label: S.of(context).close,
+          onPressed: () {
+            // Some code to undo the change.
+          },
+        ),
+      );
+      // ignore: deprecated_member_use
+      widget.scaffoldKey.currentState!.showSnackBar(snackBar);
     }
   }
 
@@ -656,101 +814,4 @@ class _ShippingAddressState extends State<ShippingAddress> {
       );
     }
   }
-
-  void _openCountryPickerDialog() => showDialog(
-        context: context,
-        useRootNavigator: false,
-        builder: (contextBuilder) => countries!.isEmpty
-            ? Theme(
-                data: Theme.of(context).copyWith(primaryColor: Colors.pink),
-                child: SizedBox(
-                  height: 500,
-                  child: picker.CountryPickerDialog(
-                      titlePadding: const EdgeInsets.all(8.0),
-                      contentPadding: const EdgeInsets.all(2.0),
-                      searchCursorColor: Colors.pinkAccent,
-                      searchInputDecoration:
-                          const InputDecoration(hintText: 'Search...'),
-                      isSearchable: true,
-                      title: Text(S.of(context).country),
-                      onValuePicked: (picker_country.Country country) async {
-                        _countryController.text = country.isoCode;
-                        address!.country = country.isoCode;
-                        if (mounted) {
-                          setState(() {});
-                        }
-                        final c =
-                            Country(id: country.isoCode, name: country.name);
-                        states = await Services().widget.loadStates(c);
-                        if (mounted) {
-                          setState(() {});
-                        }
-                      },
-                      itemBuilder: (country) {
-                        return Row(
-                          children: <Widget>[
-                            picker.CountryPickerUtils.getDefaultFlagImage(
-                                country),
-                            const SizedBox(
-                              width: 8.0,
-                            ),
-                            Expanded(child: Text(country.name)),
-                          ],
-                        );
-                      }),
-                ),
-              )
-            : Dialog(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: List.generate(
-                      countries!.length,
-                      (index) {
-                        return GestureDetector(
-                          onTap: () async {
-                            setState(() {
-                              _countryController.text = countries![index].code!;
-                              address!.country = countries![index].id;
-                              address!.countryId = countries![index].id;
-                            });
-                            Navigator.pop(contextBuilder);
-                            states = await Services()
-                                .widget
-                                .loadStates(countries![index]);
-                            setState(() {});
-                          },
-                          child: ListTile(
-                            leading: countries![index].icon != null
-                                ? SizedBox(
-                                    height: 40,
-                                    width: 60,
-                                    child: Image.network(
-                                      countries![index].icon!,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  )
-                                : (countries![index].code != null
-                                    ? Image.asset(
-                                        picker.CountryPickerUtils
-                                            .getFlagImageAssetPath(
-                                                countries![index].code!),
-                                        height: 40,
-                                        width: 60,
-                                        fit: BoxFit.fill,
-                                        package: 'country_pickers',
-                                      )
-                                    : const SizedBox(
-                                        height: 40,
-                                        width: 60,
-                                        child: Icon(Icons.streetview),
-                                      )),
-                            title: Text(countries![index].name!),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ),
-      );
 }

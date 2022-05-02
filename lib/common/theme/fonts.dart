@@ -44,7 +44,7 @@ TextTheme buildTextTheme(
         caption: GoogleFonts.getFont(
           fontFamily,
           textStyle: base.caption!
-              .copyWith(fontWeight: FontWeight.w400, fontSize: 14.0),
+              .copyWith(fontWeight: FontWeight.w700, fontSize: 12.0),
         ),
         subtitle1: GoogleFonts.getFont(
           fontFamily,

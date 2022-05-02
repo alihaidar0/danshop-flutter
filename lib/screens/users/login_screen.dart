@@ -125,7 +125,8 @@ class _LoginPageState extends BaseScreen<LoginScreen>
   }
 
   Future _welcomeMessage(user) async {
-    final canPop = ModalRoute.of(context)!.canPop;
+    // final canPop = ModalRoute.of(context)!.canPop;
+    const canPop = false;
     if (canPop) {
       // When not required login
       Navigator.of(context).pop();

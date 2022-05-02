@@ -47,6 +47,7 @@ class Product {
   late List<Attribute> defaultAttributes;
   List<ProductAttribute> infors = [];
   String? categoryId;
+  String? brandId;
   String? videoUrl;
   List<dynamic>? groupedProducts;
   List<String?>? files;
@@ -198,6 +199,7 @@ class Product {
     attributes = p.attributes;
     infors = p.infors;
     categoryId = p.categoryId;
+    brandId = p.brandId;
     videoUrl = p.videoUrl;
     groupedProducts = p.groupedProducts;
     files = p.files;

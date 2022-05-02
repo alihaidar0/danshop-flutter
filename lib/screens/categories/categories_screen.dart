@@ -139,7 +139,14 @@ class CategoriesScreenState extends State<CategoriesScreen>
 
   Widget renderHeader() {
     final screenSize = MediaQuery.of(context).size;
-    return SizedBox(
+    return Container(
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: Colors.black45,
+          )
+        ),
+      ),
       width: screenSize.width,
       child: FittedBox(
         fit: BoxFit.cover,

@@ -187,6 +187,9 @@ class _ProductImageSliderState extends State<ProductImageSlider> {
                             autoPlay: true,
                           );
                         }
+                        print("######### url: itemList[index] #########");
+                        print("${itemList[index]}");
+                        print("##################");
                         return GestureDetector(
                           onTap: () => _onShowGallery(context, index),
                           child: Hero(

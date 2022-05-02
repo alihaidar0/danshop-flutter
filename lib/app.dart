@@ -12,6 +12,7 @@ import 'common/theme/index.dart';
 import 'common/tools.dart';
 import 'generated/l10n.dart';
 import 'generated/languages/index.dart';
+import 'models/banner_model.dart';
 import 'models/index.dart';
 import 'models/tera_wallet/wallet_model.dart';
 import 'modules/firebase/dynamic_link_service.dart';
@@ -50,6 +51,7 @@ class AppState extends State<App>
   final _filterTagModel = FilterTagModel();
   final _categoryModel = CategoryModel();
   final _brandsModel = BrandsModel();
+  final _bannerModel = BannerModel();
   final _tagModel = TagModel();
   final _taxModel = TaxModel();
   final _pointModel = PointModel();
@@ -277,6 +279,7 @@ class AppState extends State<App>
                 ChangeNotifierProvider<CategoryModel>.value(
                     value: _categoryModel),
                 ChangeNotifierProvider<BrandsModel>.value(value: _brandsModel),
+                ChangeNotifierProvider<BannerModel>.value(value: _bannerModel),
                 ChangeNotifierProvider(create: (_) => _tagModel),
                 ChangeNotifierProvider(
                     create: (_) => cartModel.model, lazy: true),

@@ -83,10 +83,9 @@ class _PaymentMethodsState extends State<PaymentMethods> with RazorDelegate {
               if (model.isLoading) {
                 return SizedBox(height: 100, child: kLoadingWidget(context));
               }
-
               if (model.message != null) {
                 return SizedBox(
-                  height: 100,
+                  height: 120,
                   child: Center(
                       child: Text(model.message!,
                           style: const TextStyle(color: kErrorRed))),
@@ -97,7 +96,6 @@ class _PaymentMethodsState extends State<PaymentMethods> with RazorDelegate {
                 selectedId =
                     model.paymentMethods.firstWhere((item) => item.enabled!).id;
               }
-
               return Column(
                 children: <Widget>[
                   for (int i = 0; i < model.paymentMethods.length; i++)
@@ -137,7 +135,7 @@ class _PaymentMethodsState extends State<PaymentMethods> with RazorDelegate {
                 ],
               ),
             ),
-            Services().widget.renderShippingMethodInfo(context),
+            // Services().widget.renderShippingMethodInfo(context),
             if (cartModel.getCoupon() != '')
               Padding(
                 padding:
@@ -178,11 +176,22 @@ class _PaymentMethodsState extends State<PaymentMethods> with RazorDelegate {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
-                  Text(
-                    S.of(context).total,
-                    style: TextStyle(
-                        fontSize: 16,
-                        color: Theme.of(context).colorScheme.secondary),
+                  Row(
+                    children: [
+                      Text(
+                        S.of(context).total,
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: Theme.of(context).colorScheme.secondary),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        S.of(context).taxesIncluded,
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: Theme.of(context).colorScheme.secondary),
+                      ),
+                    ],
                   ),
                   Text(
                     PriceTools.getCurrencyFormatted(

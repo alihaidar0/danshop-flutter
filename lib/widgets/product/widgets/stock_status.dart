@@ -35,7 +35,7 @@ class StockStatus extends StatelessWidget {
           style: TextStyle(
             color: product.inStock! ? kColorInStock : kColorOutOfStock,
             fontWeight: FontWeight.w500,
-            fontSize: 12,
+            fontSize: 10,
           ),
         );
       }

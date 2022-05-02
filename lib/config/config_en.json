@@ -99,81 +99,37 @@
       "size": 1
     },
     {
-      "hMargin": 9,
-      "vMargin": 30,
-      "backgroundHeight": 288,
-      "hideTitle": false,
-      "backgroundBoxFit": "contain",
-      "showCartIconColor": false,
-      "showCartButton": false,
-      "backgroundRadius": 0,
-      "hideStore": false,
-      "featured": false,
-      "cartIconRadius": 9,
-      "enableBottomAddToCart": false,
-      "cardDesign": "card",
-      "name": "Flash Sale Today ⚡️",
-      "layout": "saleOff",
-      "showCountDown": true,
-      "enableRating": true,
-      "hidePrice": false,
-      "backgroundImage": "https://trello.com/1/cards/6199b77a278ed62ab8bf061d/attachments/6199e995934e467634e67c37/previews/6199e996934e467634e67c46/download/sale.png",
-      "columns": 0,
-      "showHeart": true,
-      "hPadding": 8,
-      "backgroundColor": "ffffd9e9",
-      "isSnapping": true,
-      "showCartIcon": false,
-      "vPadding": 6,
-      "spaceWidth": 156.53672329215112,
-      "showCartButtonWithQuantity": false,
-      "imageBoxfit": "cover",
-      "boxShadow": {
-        "colorOpacity": 0.1,
-        "x": 0,
-        "spreadRadius": 10,
-        "y": 6,
-        "blurRadius": 14
-      },
-      "showStockStatus": false,
-      "tag": null,
-      "imageRatio": 1.2,
-      "rows": 1,
-      "showQuantity": false,
-      "borderRadius": 12,
-      "onSale": true
+      "layout": "mostFamous"
     },
     {
-      "layout": "twoColumn",
-      "name": "Man Collections",
-      "image": ""
+      "layout": "banner123"
     },
     {
-      "marginLeft": 0,
-      "design": "static",
-      "layout": "bannerImage",
-      "fit": "fitWidth",
-      "marginRight": 0,
-      "marginBottom": 0,
-      "height": 0.15,
-      "marginTop": 20,
-      "items": [
-        {
-          "image": "https://trello-attachments.s3.amazonaws.com/5fb8de4a9ffe12204a2a3607/700x263/f5d6007a5563735691c68eb12563d1e5/image.png",
-          "coupon": "blackf",
-          "padding": 15,
-          "radius": 9
-        }
-      ]
+      "layout": "mostSale"
     },
     {
-      "name": "Recent View",
-      "layout": "recentView"
+      "layout": "banner456"
     },
     {
-      "layout": "staggered",
-      "name": "New Collections",
-      "limit": 20
+      "layout": "bestMakeups"
+    },
+    {
+      "layout": "banner789"
+    },
+    {
+      "layout": "bestDevices"
+    },
+    {
+      "layout": "banner101112"
+    },
+    {
+      "layout": "bestCare"
+    },
+    {
+      "layout": "banner131415"
+    },
+    {
+      "layout": "newest"
     }
   ],
   "Setting": {

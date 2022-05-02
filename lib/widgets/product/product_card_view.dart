@@ -65,14 +65,14 @@ class _ProductCardState extends State<ProductCard> with ActionButtonMixin {
     Widget _productInfo = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 5),
+        // const SizedBox(height: 5),
         ProductTitle(
           product: widget.item,
           hide: widget.config.hideTitle,
           maxLines: widget.config.titleLine,
         ),
         StoreName(product: widget.item, hide: widget.config.hideStore),
-        const SizedBox(height: 5),
+        // const SizedBox(height: 5),
         Align(
           alignment: Alignment.bottomLeft,
           child: Stack(
@@ -138,7 +138,7 @@ class _ProductCardState extends State<ProductCard> with ActionButtonMixin {
             quantity: _quantity,
           ),
         ],
-        const SizedBox(height: 5),
+        const SizedBox(height: 15),
       ],
     );
 

@@ -193,6 +193,11 @@ class _LoginSMSState extends State<LoginSMSScreen>
                                 onChanged: (country) {
                                   setState(() {
                                     countryCode = country;
+                                    onPhoneNumberChange(
+                                      _phone,
+                                      '${countryCode!.dialCode}$_phone',
+                                      countryCode!.code,
+                                    );
                                   });
                                 },
                                 // Initial selection and favorite can be one of code ('IT') OR dial_code('+39')

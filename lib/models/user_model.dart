@@ -226,7 +226,7 @@ class UserModel with ChangeNotifier {
     String? firstName,
     String? lastName,
     String? phoneNumber,
-    String? gender,
+    int? gender,
     bool? isVendor,
     required Function success,
     Function? fail,
@@ -243,6 +243,7 @@ class UserModel with ChangeNotifier {
         username: username,
         password: password,
         phoneNumber: phoneNumber,
+        gender: gender,
         isVendor: isVendor ?? false,
       );
       await saveUser(user);

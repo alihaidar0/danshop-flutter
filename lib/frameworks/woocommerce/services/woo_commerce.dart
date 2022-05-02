@@ -971,7 +971,7 @@ class WooCommerceService extends BaseServices {
     String? username,
     String? password,
     String? phoneNumber,
-    String? gender,
+    int? gender,
     bool isVendor = false,
   }) async {
     try {

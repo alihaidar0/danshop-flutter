@@ -63,7 +63,11 @@ abstract class BaseServices {
 
   Future<bool>? loginOTP({String? phoneNumber}) => null;
 
+  Future<bool>? createAccountOTP({String? phoneNumber}) => null;
+
   Future<String>? loginOtpVerify({String? phoneNumber, String? otp}) => null;
+
+  Future<String>? createAccountOtpVerify({String? phoneNumber, String? otp}) => null;
 
   Future<User>? loginOTPSMS({String? token}) => null;
 
@@ -139,7 +143,7 @@ abstract class BaseServices {
     String? username,
     String? password,
     String? phoneNumber,
-    String? gender,
+    int? gender,
     bool isVendor = false,
   }) =>
       null;
@@ -350,6 +354,8 @@ abstract class BaseServices {
   Future<List<Product>?> fetchProductsByBrand(
           {dynamic page, String? lang, String? brandId}) async =>
       null;
+
+  Future<List<Product>?> fetchProductBySku({String? lang}) async => null;
 
   ///----FLUXSTORE LISTING----///
   Future<dynamic>? bookService({userId, value, message}) => null;

@@ -81,56 +81,58 @@ class DynamicScreenState extends BaseScreen<DynamicScreen>
                           .copyWith(fontWeight: FontWeight.w700),
                     ),
                   ),
-                  SingleChildScrollView(
-                    child: Column(
-                      children: List.generate(
-                        brands.length,
-                        (index) {
-                          return GestureDetector(
-                            onTap: () => FluxNavigate.pushNamed(
-                              RouteList.backdrop,
-                              arguments: BackDropArguments(
-                                brandId: brands[index].id,
-                                brandName: brands[index].name,
-                                brandImg:  'https://weserve-me.com/media/${brands[index].thumbnail}',
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: List.generate(
+                          brands.length,
+                          (index) {
+                            return GestureDetector(
+                              onTap: () => FluxNavigate.pushNamed(
+                                RouteList.backdrop,
+                                arguments: BackDropArguments(
+                                  brandId: brands[index].id,
+                                  brandName: brands[index].name,
+                                  brandImg:  'https://weserve-me.com/media/${brands[index].thumbnail}',
+                                ),
                               ),
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 20, vertical: 7),
-                              margin: const EdgeInsets.symmetric(vertical: 5),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                boxShadow: [
-                                  BoxShadow(
-                                      color: Theme.of(context)
-                                          .focusColor
-                                          .withOpacity(0.1),
-                                      blurRadius: 5,
-                                      offset: const Offset(0, 2)),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  ClipRRect(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(3.0)),
-                                    child: FluxImage(
-                                      width: 40,
-                                      height: 40,
-                                      imageUrl:
-                                          'https://weserve-me.com/media/${brands[index].thumbnail}',
-                                      fit: BoxFit.cover,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 20, vertical: 7),
+                                margin: const EdgeInsets.symmetric(vertical: 5),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                        color: Theme.of(context)
+                                            .focusColor
+                                            .withOpacity(0.1),
+                                        blurRadius: 5,
+                                        offset: const Offset(0, 2)),
+                                  ],
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(3.0)),
+                                      child: FluxImage(
+                                        width: 40,
+                                        height: 40,
+                                        imageUrl:
+                                            'https://weserve-me.com/media/${brands[index].thumbnail}',
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 15),
-                                  Text(brands[index].name!),
-                                ],
+                                    const SizedBox(width: 15),
+                                    Text(brands[index].name!),
+                                  ],
+                                ),
                               ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ),

@@ -36,6 +36,7 @@ class _CheckoutState extends BaseScreen<Checkout> {
   bool isPayment = false;
   bool isLoading = false;
   bool enabledShipping = kPaymentConfig['EnableShipping'];
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -236,6 +237,7 @@ class _CheckoutState extends BaseScreen<Checkout> {
     return Stack(
       children: <Widget>[
         Scaffold(
+          key: _scaffoldKey,
           backgroundColor: Theme.of(context).backgroundColor,
           appBar: AppBar(
             backgroundColor: Theme.of(context).backgroundColor,
@@ -307,7 +309,7 @@ class _CheckoutState extends BaseScreen<Checkout> {
       case 0:
         return ShippingAddress(onNext: () {
           Future.delayed(Duration.zero, goToShippingTab);
-        });
+        }, scaffoldKey: _scaffoldKey,);
       case 1:
         return Services().widget.renderShippingMethods(context, onBack: () {
           goToAddressTab(true);

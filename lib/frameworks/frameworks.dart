@@ -1,6 +1,5 @@
 import 'package:country_pickers/country_pickers.dart';
 import 'package:flutter/material.dart';
-import 'package:html/parser.dart';
 import 'package:provider/provider.dart';
 
 import '../common/config.dart';

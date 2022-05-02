@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'common/config.dart';
 import 'common/constants.dart';
+import 'models/banner_model.dart';
 import 'models/index.dart'
     show
         AppModel,
@@ -80,6 +81,9 @@ class _AppInitState extends BaseScreen<AppInit> {
           categoryLayout:
               Provider.of<AppModel>(context, listen: false).categoryLayout,
         );
+
+        Provider.of<BannerModel>(context, listen: false).getBanners();
+
         hasLoadedData = true;
         if (hasLoadedSplash) {
           goToNextScreen();

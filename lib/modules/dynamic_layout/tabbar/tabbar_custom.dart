@@ -74,7 +74,9 @@ class TabBarCustom extends StatelessWidget {
     final theme = Theme.of(context);
     final tabConfig = config.tabBarConfig;
 
-    final labelTextStyle = theme.primaryTextTheme.bodyText1;
+    final labelTextStyle = theme.primaryTextTheme.bodyText1?.apply(
+      fontSizeFactor: 0.85,
+    );
     final colorIcon = tabConfig.colorIcon ?? theme.colorScheme.secondary;
     final colorActiveIcon = tabConfig.colorActiveIcon ?? theme.primaryColor;
 
