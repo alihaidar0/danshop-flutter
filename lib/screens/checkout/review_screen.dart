@@ -76,7 +76,7 @@ class _ReviewState extends BaseScreen<ReviewScreen> {
             Container(
               decoration: BoxDecoration(
                 border:
-                    Border.all(color: Theme.of(context).primaryColor, width: 2),
+                    Border.all(color: Colors.black, width: 0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Column(
@@ -93,7 +93,7 @@ class _ReviewState extends BaseScreen<ReviewScreen> {
             Container(
               decoration: BoxDecoration(
                 border:
-                Border.all(color: Theme.of(context).primaryColor, width: 2),
+                Border.all(color: Colors.black, width: 0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Column(

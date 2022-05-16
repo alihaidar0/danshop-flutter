@@ -360,13 +360,13 @@ class MagentoService extends BaseServices {
 
     var attrs = <ProductAttribute>[];
     final options = item['extension_attributes'] != null &&
-        item['extension_attributes']['configurable_product_options'] != null
+            item['extension_attributes']['configurable_product_options'] != null
         ? item['extension_attributes']['configurable_product_options']
         : [];
 
     List? attrsList = kAdvanceConfig['EnableAttributesConfigurableProduct'];
     List? attrsLabelList =
-    kAdvanceConfig['EnableAttributesLabelConfigurableProduct'];
+        kAdvanceConfig['EnableAttributesLabelConfigurableProduct'];
     for (var i = 0; i < options.length; i++) {
       final option = options[i];
 
@@ -380,7 +380,7 @@ class MagentoService extends BaseServices {
           if (attributes?[item] != null) {
             for (var f in attributes![item]!.options!) {
               final value = values!.firstWhere(
-                      (o) => o['value_index'].toString() == f['value'],
+                  (o) => o['value_index'].toString() == f['value'],
                   orElse: () => null);
               if (value != null) {
                 optionAttr.add(f);
@@ -555,7 +555,8 @@ class MagentoService extends BaseServices {
             'https://weserve-me.com/rest/all/V1/products/banner$i'.toUri()!,
             headers: {'Authorization': 'Bearer ' + accessToken});
         if (response.statusCode == 200) {
-          var product = parseProductFromJsonForBanners(convert.jsonDecode(response.body));
+          var product =
+              parseProductFromJsonForBanners(convert.jsonDecode(response.body));
           list.add(product);
         }
       }
@@ -772,9 +773,10 @@ class MagentoService extends BaseServices {
   Future<bool> createAccountOTP({String? phoneNumber}) async {
     try {
       var response = await httpPost(
-        'https://weserve-me.com/rest/all/V1/mobilelogin/createaccountotp'.toUri()!,
+        'https://weserve-me.com/rest/all/V1/mobilelogin/createaccountotp'
+            .toUri()!,
         body:
-        convert.jsonEncode({'mobileNumber': phoneNumber, 'websiteId': '1'}),
+            convert.jsonEncode({'mobileNumber': phoneNumber, 'websiteId': '1'}),
         headers: {'content-type': 'application/json'},
       );
       if (response.statusCode == 200) {
@@ -789,7 +791,8 @@ class MagentoService extends BaseServices {
   }
 
   @override
-  Future<String> createAccountOtpVerify({String? phoneNumber, String? otp}) async {
+  Future<String> createAccountOtpVerify(
+      {String? phoneNumber, String? otp}) async {
     try {
       var response = await httpPost(
         'https://weserve-me.com/rest/all/V1/mobilelogin/createaccountotpverify'
@@ -801,7 +804,8 @@ class MagentoService extends BaseServices {
       if (response.statusCode == 200) {
         bool status = convert.jsonDecode(response.body)[0]['status'];
         if (status) {
-          return convert.jsonDecode(response.body)[0]['token'];
+          // return convert.jsonDecode(response.body)[0]['token'];
+          return 'true';
         } else {
           return 'false';
         }
@@ -1111,12 +1115,16 @@ class MagentoService extends BaseServices {
     String? username,
     String? password,
     String? phoneNumber,
+    String? otp,
     int? gender,
     bool isVendor = false,
   }) async {
     try {
       var response =
-          await httpPost(MagentoHelper.buildUrl(domain, 'customers')!,
+          // await httpPost(MagentoHelper.buildUrl(domain, 'customers')!,
+          await httpPost(
+              'https://weserve-me.com/rest/all/V1/mobilelogin/createaccount'
+                  .toUri()!,
               body: convert.jsonEncode({
                 'customer': {
                   'email': username,
@@ -1124,17 +1132,16 @@ class MagentoService extends BaseServices {
                   'lastname': lastName,
                   'gender': gender,
                 },
+                'mobileNumber': phoneNumber,
+                'otp': otp,
                 'password': password
               }),
               headers: {'content-type': 'application/json'});
-
       if (response.statusCode == 200) {
         return await login(username: username, password: password);
       } else {
         final body = convert.jsonDecode(response.body);
-        throw Exception(body['message'] != null
-            ? MagentoHelper.getErrorMessage(body)
-            : 'Can not get token');
+        throw Exception('the email already exists');
       }
     } catch (err) {
       rethrow;
@@ -1165,7 +1172,6 @@ class MagentoService extends BaseServices {
           body:
               convert.jsonEncode({'username': username, 'password': password}),
           headers: {'content-type': 'application/json'});
-
       if (response.statusCode == 200) {
         final token = convert.jsonDecode(response.body);
         var user = await getUserInfo(token);

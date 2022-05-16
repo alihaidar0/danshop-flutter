@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -138,9 +137,9 @@ class _VerifyCodeState extends State<VerifyCode>
 
   void _failMessage(message, context) {
     var _message = message;
-    if (kReleaseMode) {
-      _message = S.of(context).UserNameInCorrect;
-    }
+    // if (kReleaseMode) {
+    //   _message = S.of(context).UserNameInCorrect;
+    // }
 
     final snackBar = SnackBar(
       content: Text(_message),

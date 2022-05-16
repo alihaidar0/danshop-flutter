@@ -37,7 +37,18 @@ class CategoryIcons extends StatelessWidget {
       var categories = <Category>[];
       for (var cat in category.allCategories!) {
         if (cat.parent == '1') {
-          categories.add(cat);
+          // categories.add(cat);
+          if (cat.id == '250' ||
+              // cat.id == '251' ||
+              cat.id == '252' ||
+              cat.id == '253' ||
+              cat.id == '254' ||
+              cat.id == '255' ||
+              cat.id == '256' ||
+              cat.id == '257') {
+          } else {
+            categories.add(cat);
+          }
         }
       }
       return categories;

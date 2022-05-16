@@ -507,6 +507,15 @@ class _StateChooseAddress extends BaseScreen<ChooseAddressScreen> {
         if (mounted) {
           setState(() {});
         }
+        if (_countryController.text.isNotEmpty) {
+          try {
+            countryName = picker.CountryPickerUtils.getCountryByIsoCode(
+                _countryController.text)
+                .name;
+          } catch (e) {
+            countryName = S.of(context).country;
+          }
+        }
       },
     );
     // if (_countryController.text.isNotEmpty) {
@@ -522,16 +531,17 @@ class _StateChooseAddress extends BaseScreen<ChooseAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var countryName = S.of(context).country;
-    if (_countryController.text.isNotEmpty) {
-      try {
-        countryName = picker.CountryPickerUtils.getCountryByIsoCode(
-            _countryController.text)
-            .name;
-      } catch (e) {
-        countryName = S.of(context).country;
-      }
-    }
+    if(countryName == '') countryName = S.of(context).country;
+    // var countryName = S.of(context).country;
+    // if (_countryController.text.isNotEmpty) {
+    //   try {
+    //     countryName = picker.CountryPickerUtils.getCountryByIsoCode(
+    //         _countryController.text)
+    //         .name;
+    //   } catch (e) {
+    //     countryName = S.of(context).country;
+    //   }
+    // }
     return Scaffold(
       backgroundColor: Theme.of(context).backgroundColor,
       appBar: AppBar(

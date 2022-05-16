@@ -226,6 +226,7 @@ class UserModel with ChangeNotifier {
     String? firstName,
     String? lastName,
     String? phoneNumber,
+    String? otp,
     int? gender,
     bool? isVendor,
     required Function success,
@@ -243,6 +244,7 @@ class UserModel with ChangeNotifier {
         username: username,
         password: password,
         phoneNumber: phoneNumber,
+        otp: otp,
         gender: gender,
         isVendor: isVendor ?? false,
       );

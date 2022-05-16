@@ -330,8 +330,8 @@ class _StateGridSubCategory extends State<GridSubCategory> {
                                                     height: gridSize,
                                                     child: FluxImage(
                                                       imageUrl:
-                                                          _subCategories[i]
-                                                              .image!,
+                                                          'https://weserve-me.com${_subCategories[i]
+                                                              .image!}',
                                                       fit: BoxFit.cover,
                                                     ),
                                                   ),
@@ -550,24 +550,33 @@ class _StateGridSubCategory extends State<GridSubCategory> {
                     Row(
                       children: [
                         Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.only(
-                                left: 14.0,
-                                top: 20.0,
-                                right: 14.0,
-                                bottom: 12.0),
-                            decoration: const BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                  topRight: Radius.circular(10.0),
-                                  topLeft: Radius.circular(10.0),
-                                ),
-                                color: Colors.white),
-                            child: Text(
-                              S.of(context).allProducts,
-                              style: Theme.of(context).textTheme.caption!.apply(
-                                    fontWeightDelta: 12,
+                          child: InkResponse(
+                            onTap: () => FluxNavigate.pushNamed(
+                              RouteList.backdrop,
+                              arguments: BackDropArguments(
+                                cateId: widget.parentCategory?.id,
+                                cateName: widget.parentCategory?.name,
+                              ),
+                            ),
+                            child: Container(
+                              padding: const EdgeInsets.only(
+                                  left: 14.0,
+                                  top: 20.0,
+                                  right: 14.0,
+                                  bottom: 12.0),
+                              decoration: const BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topRight: Radius.circular(10.0),
+                                    topLeft: Radius.circular(10.0),
                                   ),
-                              textAlign: TextAlign.start,
+                                  color: Colors.white),
+                              child: Text(
+                                S.of(context).allProducts,
+                                style: Theme.of(context).textTheme.caption!.apply(
+                                      fontWeightDelta: 12,
+                                    ),
+                                textAlign: TextAlign.start,
+                              ),
                             ),
                           ),
                         ),

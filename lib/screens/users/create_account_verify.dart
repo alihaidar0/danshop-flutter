@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -71,7 +70,7 @@ class _CreateAccountVerifyCodeState extends State<CreateAccountVerifyCode>
 
     onTapRecognizer = TapGestureRecognizer()
       ..onTap = () {
-        Navigator.pop(context);
+        Navigator.pop(context,'false');
       };
 
     _loginButtonController = AnimationController(
@@ -113,9 +112,9 @@ class _CreateAccountVerifyCodeState extends State<CreateAccountVerifyCode>
 
   void _failMessage(message, context) {
     var _message = message;
-    if (kReleaseMode) {
-      _message = S.of(context).UserNameInCorrect;
-    }
+    // if (kReleaseMode) {
+    //   _message = S.of(context).UserNameInCorrect;
+    // }
 
     final snackBar = SnackBar(
       content: Text(_message),
@@ -143,7 +142,7 @@ class _CreateAccountVerifyCodeState extends State<CreateAccountVerifyCode>
         if (value == 'false') {
           _failMessage(S.of(context).invalidSMSCode, context);
         } else {
-          Navigator.pop(context, true);
+          Navigator.pop(context, smsCode);
         }
       });
     } catch (e) {
@@ -169,7 +168,7 @@ class _CreateAccountVerifyCodeState extends State<CreateAccountVerifyCode>
           ),
         ),
         leading: GestureDetector(
-          onTap: () => Navigator.pop(context, false),
+          onTap: () => Navigator.pop(context, 'false'),
           child: const Icon(
             Icons.arrow_back_ios,
             color: Colors.white,

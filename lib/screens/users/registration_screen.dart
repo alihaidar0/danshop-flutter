@@ -256,13 +256,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
               ),
             ),
           ).then((value) async {
-            if (value) {
+            if (value != 'false') {
               await Provider.of<UserModel>(context, listen: false).createUser(
                 username: emailAddress,
                 password: password,
                 firstName: firstName,
                 lastName: lastName,
-                phoneNumber: phoneNumber,
+                phoneNumber: phoneNumber.replaceAll('+', ''),
+                otp: value,
                 gender: gender,
                 success: _welcomeDiaLog,
                 fail: _snackBar,

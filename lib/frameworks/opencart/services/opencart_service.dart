@@ -485,6 +485,7 @@ class OpencartService extends BaseServices {
     String? username,
     String? password,
     String? phoneNumber,
+    String? otp,
     int? gender,
     bool isVendor = false,
   }) async {
